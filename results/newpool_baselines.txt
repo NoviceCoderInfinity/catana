@@ -1,0 +1,82 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 156, in play_one
+    a, b = _seat("a", path_a, clock_a, cpu_scale), _seat("b", path_b, clock_b, 1.0)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 146, in _seat
+    _SEATS[key] = LocalSeat(path, clocked, cpu_scale)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 63, in __init__
+    self.agent = load_agent(path)
+                 ^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 48, in load_agent
+    os.chdir(os.path.dirname(path))  # agents load files relative to their own directory
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/anupam/Code/catana/pool/vp_greedy.py pool/f_road.py pool'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/anupam/Code/catana/tools/arena.py", line 248, in <module>
+    main()
+  File "/Users/anupam/Code/catana/tools/arena.py", line 236, in main
+    res, _ = match_up(args.a, b, args.games, args.seed0, args.workers or None, clock_b=not args.no_clock_b,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 190, in match_up
+    recs = pool.map(play_one, jobs, chunksize=max(1, games // (workers * 4)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 774, in get
+    raise self._value
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/anupam/Code/catana/pool/vp_greedy.py pool/f_road.py pool'
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 156, in play_one
+    a, b = _seat("a", path_a, clock_a, cpu_scale), _seat("b", path_b, clock_b, 1.0)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 146, in _seat
+    _SEATS[key] = LocalSeat(path, clocked, cpu_scale)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 63, in __init__
+    self.agent = load_agent(path)
+                 ^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 48, in load_agent
+    os.chdir(os.path.dirname(path))  # agents load files relative to their own directory
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/anupam/Code/catana/pool/vp_greedy.py pool/f_road.py pool'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/anupam/Code/catana/tools/arena.py", line 248, in <module>
+    main()
+  File "/Users/anupam/Code/catana/tools/arena.py", line 236, in main
+    res, _ = match_up(args.a, b, args.games, args.seed0, args.workers or None, clock_b=not args.no_clock_b,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 190, in match_up
+    recs = pool.map(play_one, jobs, chunksize=max(1, games // (workers * 4)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 774, in get
+    raise self._value
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/anupam/Code/catana/pool/vp_greedy.py pool/f_road.py pool'

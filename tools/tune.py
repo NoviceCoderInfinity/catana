@@ -31,6 +31,7 @@ TUNED = {  # (group, key): bounds on the log-multiplier
     ("ext", "road_lead"): 2.0, ("ext", "army_lead"): 2.0, ("ext", "knight_hand"): 2.0,
     ("ext", "dev_hand"): 2.0, ("ext", "port2"): 2.0, ("ext", "port3"): 2.0,
     ("ext", "discard_risk"): 2.0, ("ext", "steal"): 2.0, ("ext", "hidden_vp"): 3.0,
+    ("ext", "opp_missing"): 2.0, ("ext", "concentration"): 2.0,
 }
 POOL = ["agents/f_copy/agent.py", "pool/f_contender.py", "pool/f_noisy.py"]
 
@@ -80,10 +81,10 @@ def make_agent(dirpath, weights, search):
     return os.path.join(dirpath, "agent.py")
 
 
-def fitness(agent_path, opponents, games, seed0, workers):
+def fitness(agent_path, opponents, games, seed0, workers, cpu_scale=2.0):
     rates = []
     for b in opponents:
-        res, _ = arena.match_up(agent_path, b, games, seed0, workers, clock_b=False, cpu_scale=2.0)
+        res, _ = arena.match_up(agent_path, b, games, seed0, workers, clock_b=False, cpu_scale=cpu_scale)
         rates.append(res["win_rate"])
     return sum(rates) / len(rates), rates
 
@@ -100,13 +101,16 @@ def main():
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--search", default="True")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--cpu-scale", type=float, default=2.0,
+                    help="clock charge multiplier; set so F's CPU/game here x scale ~ 130 ms (scoring machine)")
+    ap.add_argument("--pool", nargs="*", default=None, help="override the opponent pool (agent files)")
     args = ap.parse_args()
 
     rng = random.Random(args.seed)
     run_dir = os.path.join(ROOT, "tune", args.run)
     os.makedirs(run_dir, exist_ok=True)
     base = base_weights(args.base)
-    opponents = [os.path.join(ROOT, p) for p in POOL] + [os.path.join(ROOT, args.base, "agent.py")]
+    opponents = [os.path.join(ROOT, p) for p in (args.pool or POOL)] + [os.path.join(ROOT, args.base, "agent.py")]
     workers = args.workers or None
     bounds = list(TUNED.values())
     mean = [0.0] * len(TUNED)
@@ -123,7 +127,7 @@ def main():
         for k, x in enumerate(cands):
             path = make_agent(os.path.join(run_dir, f"g{gen:02d}_c{k:02d}"), weights_from(x, base), args.search)
             t0 = time.time()
-            fit, rates = fitness(path, opponents, args.games, seed0, workers)
+            fit, rates = fitness(path, opponents, args.games, seed0, workers, args.cpu_scale)
             scored.append((fit, x))
             with open(os.path.join(run_dir, "log.jsonl"), "a") as f:
                 f.write(json.dumps(dict(gen=gen, cand=k, fit=fit, rates=rates, x=x, sigma=sigma,
