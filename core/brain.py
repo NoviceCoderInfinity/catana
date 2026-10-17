@@ -218,6 +218,7 @@ class Brain:
             self._np = np
         self.f_value = base_fn(DEFAULT_WEIGHTS)
         self.stats = dict(decisions=0, fallbacks=0, panic=0, nodes=0)
+        self._last_turn = None
 
     # ---------------------------------------------------------------- budget
     def budget(self, obs):
@@ -231,6 +232,11 @@ class Brain:
     # ---------------------------------------------------------------- decide
     def decide(self, obs, playable_actions):
         self.stats["decisions"] += 1
+        if self._last_turn is None or obs.turn < self._last_turn:
+            # new game: reseed our world-sampling stream from the module `random`, which the harness
+            # reseeds per game, so a game replays the same alone or mid-run
+            self.rng.seed(random.getrandbits(64))
+        self._last_turn = obs.turn
         try:
             left = obs.cpu_left
             if left is not None and left < 0.025:

@@ -146,3 +146,20 @@ x3); a wider reserve is planned before the final submission.
 
 Rejected: equal vs F but loses head to head to E3 and E7, and spends ~20% more CPU per game
 (less left for later turns). Second failed opening idea (after E5): E7's 1-ply placement stays.
+
+## E14, E15: hex concentration penalty, scarcity premium (on top of E7)
+
+| Agent | vs F (1000) | vs contender | vs noisy F | vs alpha-beta | vs E3 | vs E7 | worst-half |
+|---|---|---|---|---|---|---|---|
+| E14: -5e7 x largest single-hex production | 0.616 [0.585-0.646] | 0.610 | 0.743 | 0.585 | 0.510 | 0.500 | 0.505 |
+| E15: +1e8 x scarcity-weighted production | 0.598 [0.567-0.628] | 0.588 | 0.735 | 0.565 | 0.485 | 0.468 | 0.476 |
+
+E14 neutral/slightly positive (ties E7): kept as a candidate for combination. E15 rejected.
+
+## Harness fixes after the kit analysis (results/ notes)
+
+- arena: each agent loads its own copy of brain/features/opening (no silent module sharing).
+- core: the world-sampling RNG is reseeded from the per-game `random` at each new game, so a game
+  replays the same alone or mid-run (the harness reseeds `random` per game, not private RNGs).
+- pool: added style-diverse opponents vp_greedy (catanatron VictoryPointPlayer), f_road (F weighted
+  to roads/expansion), f_dev (F weighted to dev cards/army). F beats them 100% / 95% / 72.5% (40 games).

@@ -37,6 +37,10 @@ HOLDOUT_SEED0 = 500000  # touched only before an upload
 def load_agent(path):
     path = os.path.abspath(path)
     name = "agent_" + hashlib.md5(path.encode()).hexdigest()[:8]
+    # each agent gets its own copies of our helper modules: a packaged snapshot and a dev agent must
+    # not silently share one `brain` (the first one imported would win)
+    for shared in ("brain", "features", "opening"):
+        sys.modules.pop(shared, None)
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     cwd = os.getcwd()
