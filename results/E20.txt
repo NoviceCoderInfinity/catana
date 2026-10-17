@@ -1,0 +1,2 @@
+agents/e20/agent.py vs agents/s2/agent.py: 0.530 [0.499-0.561] (530/1000, no-winner 0) | A cpu mean 348 ms worst 1059 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 77 | 44s
+agents/e20/agent.py vs agents/f_copy/agent.py: 0.659 [0.629-0.688] (659/1000, no-winner 0) | A cpu mean 333 ms worst 1092 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 69 | 31s

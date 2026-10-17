@@ -15,8 +15,10 @@ p.add_argument("--epochs", type=int, default=4)
 p.add_argument("--dropout", type=float, default=0.3)
 p.add_argument("--wd", type=float, default=1e-3)
 p.add_argument("--out", required=True)
+p.add_argument("--seed", type=int, default=0, help="init/shuffle seed (ensembles)")
+p.add_argument("--bootstrap", action="store_true", help="train on a bootstrap sample of games")
 a = p.parse_args()
-torch.manual_seed(0)
+torch.manual_seed(a.seed)
 
 parts = [np.load(f) for f in a.data.split(",")]
 X = np.concatenate([d["X"] for d in parts])
@@ -29,6 +31,13 @@ if a.games is not None:
 # Split by game, not by position: positions from one game are near-duplicates.
 cut = np.quantile(np.unique(g), 0.9)
 tr, va = g <= cut, g > cut
+if a.bootstrap:  # resample training games with replacement (positions of a game stay together)
+    games = np.unique(g[tr])
+    pick = np.random.default_rng(a.seed).choice(games, len(games), replace=True)
+    weight = np.bincount(np.searchsorted(games, pick), minlength=len(games))
+    keep = np.zeros(len(g), bool)
+    keep[tr] = weight[np.searchsorted(games, g[tr])] > 0
+    tr = keep
 mu = X[tr].mean(0)
 sd = np.maximum(X[tr].std(0), 1e-3)
 Xt = torch.from_numpy((X - mu) / sd).float()
@@ -57,7 +66,7 @@ best = (float("inf"), None, None)
 t0 = time.time()
 step = 0
 for ep in range(a.epochs):
-    np.random.default_rng(ep).shuffle(idx)
+    np.random.default_rng(ep + 1000 * a.seed).shuffle(idx)
     net.train()
     for i in range(0, len(idx), 512):
         b = idx[i:i + 512]
