@@ -1416,6 +1416,84 @@
      "tag": "e19-vs-s2"
     }
    }
+  },
+  {
+   "key": "e18_b2",
+   "what": "E18 with a larger search budget (150 ms cap)",
+   "decision": "not adopted: = E18",
+   "cells": {
+    "F": {
+     "win": 0.678,
+     "lo": 0.6484062333218128,
+     "hi": 0.7062313907814324,
+     "n": 1000,
+     "over": 0,
+     "cpu": 391,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e18-b2"
+    },
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null,
+    "s2": {
+     "win": 0.51,
+     "lo": 0.4790369283267418,
+     "hi": 0.5408865337015304,
+     "n": 1000,
+     "over": 0,
+     "cpu": 407,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e18-b2-vs-s2"
+    }
+   }
+  },
+  {
+   "key": "e20",
+   "what": "E18 with an ensemble of 5 re-ranker networks",
+   "decision": "adopted: best, beats s2 (0.525 over 4000)",
+   "cells": {
+    "F": {
+     "win": 0.659,
+     "lo": 0.6290598496719452,
+     "hi": 0.6877231965775826,
+     "n": 1000,
+     "over": 0,
+     "cpu": 333,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e20"
+    },
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null,
+    "s2": {
+     "win": 0.53,
+     "lo": 0.49900973970958434,
+     "hi": 0.5607606463752323,
+     "n": 1000,
+     "over": 0,
+     "cpu": 348,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e20-vs-s2"
+    }
+   }
   }
  ],
  "checks": [

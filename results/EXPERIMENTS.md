@@ -29,6 +29,8 @@ clock charged x2 (scoring-machine emulation) except E0 (x1). Wilson 95% interval
 | E18_G1.5E7 | E18 with re-rank gate 1.5e7 |  |  |  |  |  |  |  |  |  |  |  | 52.5% (800) | = s2 |
 | E18_G6E7 | E18 with re-rank gate 6e7 |  |  |  |  |  |  |  |  |  |  |  | 51.6% (800) | = s2 |
 | E19 | E18 with a network retrained on E18's own games | 65.8% (1000) |  |  |  |  |  |  |  |  |  |  | 52.1% (1000) | stopped: no gain |
+| E18_B2 | E18 with a larger search budget (150 ms cap) | 67.8% (1000) |  |  |  |  |  |  |  |  |  |  | 51.0% (1000) | not adopted: = E18 |
+| E20 | E18 with an ensemble of 5 re-ranker networks | 65.9% (1000) |  |  |  |  |  |  |  |  |  |  | 53.0% (1000) | adopted: best, beats s2 (0.525 over 4000) |
 
 ## Checks (holdout boards, clock stress, packaged zips, new style-diverse opponents)
 

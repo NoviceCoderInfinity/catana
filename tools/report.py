@@ -37,6 +37,8 @@ EXPERIMENTS = [
     ("e18_g1.5e7", "E18 with re-rank gate 1.5e7", "= s2"),
     ("e18_g6e7", "E18 with re-rank gate 6e7", "= s2"),
     ("e19", "E18 with a network retrained on E18's own games", "stopped: no gain"),
+    ("e18_b2", "E18 with a larger search budget (150 ms cap)", "not adopted: = E18"),
+    ("e20", "E18 with an ensemble of 5 re-ranker networks", "adopted: best, beats s2 (0.525 over 4000)"),
 ]
 OPPONENTS = [("F", "F"), ("contender", "contender"), ("noisyF", "noisy F"), ("AB", "alpha-beta"),
              ("VPgreedy", "VP-greedy"), ("F-road", "F-road"), ("F-dev", "F-dev"), ("random", "random"),
