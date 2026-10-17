@@ -1,16 +1,15 @@
-# HPC robustness sweep (E20 block, COMPLETE 9/9) env  (generated 2026-10-17 10:00:21Z)
+# HPC e20-vs-F comparison env  (generated 2026-10-17 10:45:17Z)
 
 ## (1) catanatron engine provenance (commit d3f4ad05...)
 {"url":"https://github.com/bcollazo/catanatron.git","vcs_info":{"vcs":"git","commit_id":"d3f4ad05bb78d8b2309631d6d3cfa8fcb6fda816","requested_revision":"d3f4ad05bb78d8b2309631d6d3cfa8fcb6fda816"}}
 
 ## (2) catana HEAD
-ede929ee9b84e26efe68c0e25eddf853779c16f5
+e2ca5d6e7ffcb215e2a2185007e37d16eed21757
 
 ## (3) uptime at push time
- 15:30:21 up 5 days,  3:01,  7 users,  load average: 8.76, 13.57, 29.74
+ 16:15:17 up 5 days,  3:46,  8 users,  load average: 9.89, 7.28, 6.25
 
-## (4) command + aggregate
-nice -n 10 $PY tools/arena.py --a agents/e20/agent.py --b <9-opponent pool> --games 1000 --seed0 710000 --workers 12 --cpu-scale 1 --no-clock-b --tag hpc-robust-e20 >> results/hpc_robust_e20.txt
-e20 FULL-9: pool mean 0.731 | worst-half mean 0.600
-three-way (same 9 opponents, seed0 710000): e20 0.731/0.600  >  e18 0.729/0.595  >  s2 0.720/0.585
-per-opponent e20: f_contender 0.683, f_noisy 0.769, alphabeta 0.652, vp_greedy 0.999, f_road 0.994, f_dev 0.732, e3 0.594, e7 0.588, e14 0.564 (over-clock 0, errors 0)
+## (4) command + result
+nice -n 10 $PY tools/arena.py --a agents/e20/agent.py --b agents/f_copy/agent.py --games 2000 --seed0 700000 --workers 12 --cpu-scale 1 --tag hpc-e20-vs-F >> results/hpc_e20.txt
+result: e20 vs F = 0.672 [0.652-0.693] (1345/2000), e20 cpu mean 433 ms worst 1330 ms, over-clock 0, errors 0, wall 110s
+vs-F comparison (2000 games, seed0 700000): e20 0.672  >  s2 0.648  ~=  e18 0.647
