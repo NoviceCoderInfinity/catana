@@ -1,0 +1,6 @@
+agents/f_copy/agent.py vs agents/f_copy/agent.py: 0.492 [0.461-0.523] (492/1000, no-winner 0) | A cpu mean 64 ms worst 175 ms, over-clock 0, errors 0 | B over-clock 0 | turns 69 | 18s
+agents/f_copy/agent.py vs pool/f_contender.py: 0.545 [0.496-0.593] (218/400, no-winner 0) | A cpu mean 65 ms worst 146 ms, over-clock 0, errors 0 | B over-clock 0 | turns 68 | 7s
+agents/f_copy/agent.py vs pool/f_noisy.py: 0.632 [0.584-0.678] (253/400, no-winner 0) | A cpu mean 76 ms worst 216 ms, over-clock 0, errors 0 | B over-clock 0 | turns 72 | 8s
+agents/f_copy/agent.py vs ../catan-hackathon-agent/examples/random_agent.py: 1.000 [0.990-1.000] (400/400, no-winner 0) | A cpu mean 81 ms worst 196 ms, over-clock 0, errors 0 | B over-clock 0 | turns 66 | 5s
+pool mean 0.726 | worst-half mean 0.545
+agents/f_copy/agent.py vs pool/alphabeta.py: 0.480 [0.412-0.549] (96/200, no-winner 0) | A cpu mean 69 ms worst 146 ms, over-clock 0, errors 0 | B over-clock 0 | turns 72 | 23s

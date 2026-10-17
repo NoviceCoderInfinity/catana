@@ -1,0 +1,2 @@
+== e1
+agents/e1/agent.py vs agents/f_copy/agent.py: 0.463 [0.432-0.494] (463/1000, no-winner 0) | A cpu mean 256 ms worst 1154 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 76 | 27s

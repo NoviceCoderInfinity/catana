@@ -1,0 +1,261 @@
+"""Search + evaluation agent core.
+
+    value(state)  = F's 13 features (catanatron ValueFunctionPlayer, DEFAULT_WEIGHTS)
+                  + optional extensions (Longest Road / Largest Army races, ports, discard risk,
+                    dev cards, own hidden VP cards)
+    search        = whole-turn search over our own moves (until END_TURN / dice), beam-limited and
+                    stopped by a CPU budget derived from obs.cpu_left
+    chance moves  = never "peeked": ROLL is scored as the position before rolling, a dev-card buy is
+                    averaged over the cards that may be drawn, a robber steal adds a fixed bonus
+    safety        = every decide() is wrapped: on any error fall back to F's 1-ply move, then index 0;
+                    when the clock is nearly spent, a no-copy rule-based move
+
+Everything the agent reads comes from obs and obs.sample_world (hidden info is redrawn there).
+"""
+import json
+import os
+import random
+import time
+
+from catanatron.models.enums import Action, ActionType
+from catanatron.players.value import DEFAULT_WEIGHTS, base_fn
+from catanatron.state_functions import (
+    get_longest_road_length, get_played_dev_cards, player_key, player_num_resource_cards,
+)
+
+AT = ActionType
+RESOURCES = ["WOOD", "BRICK", "SHEEP", "WHEAT", "ORE"]
+PLAYABLE_DEVS = ["KNIGHT", "YEAR_OF_PLENTY", "MONOPOLY", "ROAD_BUILDING"]
+
+# Extension weights, in F's units (1 VP = 3e14, 1 expected card per roll = 1e8).
+EXT_WEIGHTS = dict(
+    hidden_vp=3e14,        # own VP cards: F counts public VPs only, so never values them
+    road_lead=5e6,         # * clip(my longest road - opp longest road, -3, 3)
+    army_lead=5e6,         # * clip(my knights played - opp knights played, -2, 2)
+    knight_hand=3e6,       # per unplayed knight
+    dev_hand=3e6,          # per unplayed YoP / Monopoly / Road Building
+    port2=3e7,             # 2:1 port * my production of that resource
+    port3=1e7,             # 3:1 port * my total production
+    discard_risk=-2e6,     # * cards I would lose on a 7 (floor(n/2) if n > 7), * P(7) ~ 1/6
+    steal=2e6,             # bonus for a robber move that steals
+)
+
+
+class Config:
+    def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None):
+        self.extensions = extensions
+        self.search = search
+        self.beam = beam
+        self.max_depth = max_depth
+        self.f_weights = dict(DEFAULT_WEIGHTS)
+        self.ext_weights = dict(EXT_WEIGHTS)
+        if weights_file and os.path.exists(weights_file):
+            with open(weights_file) as f:
+                w = json.load(f)
+            self.f_weights.update(w.get("f", {}))
+            self.ext_weights.update(w.get("ext", {}))
+
+
+def _production(state, color):
+    """Expected cards per roll for `color`, per resource, robber-aware."""
+    board = state.board
+    robbed = board.map.land_tiles.get(board.robber_coordinate)
+    prod = dict.fromkeys(RESOURCES, 0.0)
+    b = state.buildings_by_color[color]
+    for mult, nodes in ((1, b["SETTLEMENT"]), (2, b["CITY"])):
+        for n in nodes:
+            for tile in board.map.adjacent_tiles[n]:
+                if tile.resource is not None and tile is not robbed:
+                    prod[tile.resource] += mult * (6 - abs(7 - tile.number)) / 36
+    return prod
+
+
+class Evaluator:
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.f_fn = base_fn(cfg.f_weights)
+
+    def __call__(self, game, me):
+        v = self.f_fn(game, me)
+        if not self.cfg.extensions:
+            return v
+        w = self.cfg.ext_weights
+        st = game.state
+        ps = st.player_state
+        mk = player_key(st, me)
+        opp = next(c for c in st.colors if c != me)
+        ok = player_key(st, opp)
+        v += w["hidden_vp"] * (ps[f"{mk}_ACTUAL_VICTORY_POINTS"] - ps[f"{mk}_VICTORY_POINTS"])
+        lr = get_longest_road_length(st, me) - get_longest_road_length(st, opp)
+        v += w["road_lead"] * max(-3, min(3, lr))
+        army = get_played_dev_cards(st, me, "KNIGHT") - get_played_dev_cards(st, opp, "KNIGHT")
+        v += w["army_lead"] * max(-2, min(2, army))
+        v += w["knight_hand"] * ps[f"{mk}_KNIGHT_IN_HAND"]
+        v += w["dev_hand"] * sum(ps[f"{mk}_{d}_IN_HAND"] for d in PLAYABLE_DEVS[1:])
+        prod = _production(st, me)
+        total = sum(prod.values())
+        for port in st.board.get_player_port_resources(me):
+            v += w["port3"] * total if port is None else w["port2"] * prod[port]
+        n = player_num_resource_cards(st, me)
+        if n > st.discard_limit:
+            v += w["discard_risk"] * (n // 2) / 6
+        return v
+
+
+class Brain:
+    """Base class for our agents. Subclasses set CONFIG (a Config)."""
+    CONFIG = Config()
+
+    def __init__(self):
+        self.cfg = self.CONFIG
+        self.rng = random.Random(0)
+        self.value = Evaluator(self.cfg)
+        self.f_value = base_fn(DEFAULT_WEIGHTS)
+        self.stats = dict(decisions=0, fallbacks=0, panic=0, nodes=0)
+
+    # ---------------------------------------------------------------- budget
+    def budget(self, obs):
+        """Seconds of CPU for this decision. Self-balancing: spends a fraction of what is banked
+        above a reserve, so the average settles near the 12.5 ms increment."""
+        left = obs.cpu_left
+        if left is None:
+            return 0.010
+        return max(0.0, min(0.15, 0.5 * (left - 0.06)))
+
+    # ---------------------------------------------------------------- decide
+    def decide(self, obs, playable_actions):
+        self.stats["decisions"] += 1
+        try:
+            left = obs.cpu_left
+            if left is not None and left < 0.025:
+                self.stats["panic"] += 1
+                return self.rule_move(obs, playable_actions)
+            return self.search_move(obs, playable_actions)
+        except Exception:
+            self.stats["fallbacks"] += 1
+            try:
+                return self.f_move(obs, playable_actions)
+            except Exception:
+                return 0
+
+    def f_move(self, obs, actions):
+        world = obs.sample_world(self.rng)
+        best_i, best_v = 0, None
+        for i, a in enumerate(actions):
+            g = world.copy()
+            try:
+                g.execute(a)
+            except Exception:
+                continue
+            v = self.f_value(g, obs.me)
+            if best_v is None or v > best_v:
+                best_i, best_v = i, v
+        return best_i
+
+    @staticmethod
+    def rule_move(obs, actions):
+        """No copies, no search: used only when the clock is almost spent."""
+        order = {AT.ROLL: 0, AT.BUILD_CITY: 1, AT.BUILD_SETTLEMENT: 2, AT.MOVE_ROBBER: 3,
+                 AT.DISCARD_RESOURCE: 3, AT.BUY_DEVELOPMENT_CARD: 4, AT.BUILD_ROAD: 5, AT.END_TURN: 6}
+        best = min(range(len(actions)), key=lambda i: order.get(actions[i].action_type, 7))
+        if actions[best].action_type == AT.MOVE_ROBBER:  # prefer a move that steals
+            steals = [i for i, a in enumerate(actions) if a.action_type == AT.MOVE_ROBBER and a.value[1]]
+            if steals:
+                return steals[0]
+        if actions[best].action_type == AT.DISCARD_RESOURCE:  # discard what we hold most of
+            mine = obs.my_resources
+            return max((i for i, a in enumerate(actions) if a.action_type == AT.DISCARD_RESOURCE),
+                       key=lambda i: mine.get(actions[i].value, 0))
+        return best
+
+    # ---------------------------------------------------------------- search
+    def search_move(self, obs, actions):
+        t0 = time.process_time()
+        deadline = t0 + self.budget(obs)
+        me = obs.me
+        world = obs.sample_world(self.rng)
+        # level 1: every legal move, scored statically (chance moves by expectation)
+        children = []
+        for i, a in enumerate(actions):
+            v, g = self.score_action(world, a, me)
+            children.append([v, i, g])
+        if not self.cfg.search:
+            return max(children, key=lambda c: c[0])[1]
+        # deepen the most promising moves while our turn continues, until the budget is spent
+        children.sort(key=lambda c: -c[0])
+        for depth in range(2, self.cfg.max_depth + 1):
+            if time.process_time() > deadline:
+                break
+            improved = False
+            for c in children[:self.cfg.beam]:
+                g = c[2]
+                if g is None or not self.my_turn_continues(g, me):
+                    continue
+                v = self.best_continuation(g, me, depth - 1, deadline)
+                if v is not None and v > c[0]:
+                    c[0] = v
+                    improved = True
+                if time.process_time() > deadline:
+                    break
+            children.sort(key=lambda c: -c[0])
+            if not improved:
+                break
+        return children[0][1]
+
+    @staticmethod
+    def my_turn_continues(game, me):
+        st = game.state
+        if game.winning_color() is not None:
+            return False
+        return st.current_color() == me and not st.is_initial_build_phase
+
+    def best_continuation(self, game, me, depth, deadline):
+        """Best value reachable by continuing our own turn from `game` (beam search)."""
+        acts = game.playable_actions
+        scored = []
+        for a in acts:
+            v, g = self.score_action(game, a, me)
+            scored.append((v, g))
+            if time.process_time() > deadline:
+                break
+        if not scored:
+            return None
+        scored.sort(key=lambda x: -x[0])
+        best = scored[0][0]
+        if depth > 1:
+            for v, g in scored[:max(1, self.cfg.beam // 2)]:
+                if g is None or not self.my_turn_continues(g, me) or time.process_time() > deadline:
+                    continue
+                cv = self.best_continuation(g, me, depth - 1, deadline)
+                if cv is not None and cv > best:
+                    best = cv
+        return best
+
+    def score_action(self, game, action, me):
+        """(value, successor game or None if the successor is a chance outcome we must not expand)."""
+        self.stats["nodes"] += 1
+        t = action.action_type
+        if t == AT.ROLL:
+            return self.value(game, me), None  # never peek at the dice
+        if t == AT.BUY_DEVELOPMENT_CARD:
+            deck = game.state.development_listdeck
+            if not deck:
+                return float("-inf"), None
+            total = 0.0
+            for card in sorted(set(deck)):
+                g = game.copy()
+                d = g.state.development_listdeck
+                d.remove(card)
+                d.append(card)  # the engine draws with pop()
+                g.execute(action, validate_action=False)
+                total += deck.count(card) / len(deck) * self.value(g, me)
+            return total, None
+        if t == AT.MOVE_ROBBER:
+            coord, victim = action.value[0], action.value[1]
+            g = game.copy()
+            g.execute(Action(action.color, t, (coord, None) + tuple(action.value[2:])), validate_action=False)
+            bonus = self.cfg.ext_weights["steal"] if (victim is not None and self.cfg.extensions) else 0.0
+            return self.value(g, me) + bonus, g
+        g = game.copy()
+        g.execute(action, validate_action=False)
+        return self.value(g, me), g
