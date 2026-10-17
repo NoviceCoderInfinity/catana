@@ -260,3 +260,42 @@ pinned commit d3f4ad05, catana 8b47ae3, commands as specified. E18 and s2 are co
 Verified from hpc_env.txt (hpc-results branch, commit 9431271): engine at d3f4ad05, catana 8b47ae3,
 exact commands and wall times recorded. On boards nobody tuned on, E18 and s2 are identical (~65% vs
 F), consistent with the laptop (E18 0.658 test / 0.674 holdout; s2 0.666 holdout).
+
+## HPC robustness sweep: E18 vs the whole pool (fresh boards 710000+, 1000 games each, clock x1)
+
+| Opponent | E18 win rate |
+|---|---|
+| VP-greedy | 1.000 |
+| F-road | 0.994 |
+| noisy F | 0.774 |
+| F-dev | 0.723 |
+| F-contender | 0.694 |
+| alpha-beta | 0.663 |
+| E3 | 0.592 |
+| E7 | 0.574 |
+| E14 | 0.549 |
+
+Pool mean 0.729, worst-half mean 0.595 (the robustness measure); 0 over clock, 0 errors.
+The weakest matchups are our own earlier search agents, not F-style bots. (s2 block skipped for time.)
+
+## E19: round-3 re-ranker (trained on E18's own self-play), stopped
+
+Data: 10,000 games where E18's search proposed moves (5% random, 50% own pick, else random top 3),
+428k positions, plus round 1 (20k F-proposed games). Network: val logloss 0.475, acc 0.756.
+
+| Match | Games | E19 |
+|---|---|---|
+| E19 vs s2 | 1000 | 0.521 [0.490-0.552] |
+| E19 vs F | 1000 | 0.658 [0.628-0.687] (E18: 0.658 on the same boards) |
+
+No measurable gain: round 3 stopped (HPC generation cancelled).
+
+## E18_b2: more search compute (budget cap 150 ms, frac 0.5, reserve 0.2 s instead of 80 ms, 0.35, 0.25 s)
+
+| Match | Games | E18_b2 |
+|---|---|---|
+| vs s2 | 1000 | 0.510 [0.479-0.541] |
+| vs F | 1000 | 0.678 [0.648-0.706] (E18 0.658 on the same boards) |
+
+Not adopted: within noise of E18 and s2, ~20% more CPU. More search time does not buy measurable
+strength (as with E3 at a x3 clock this morning).

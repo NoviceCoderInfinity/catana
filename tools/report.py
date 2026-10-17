@@ -31,11 +31,16 @@ EXPERIMENTS = [
     ("e14", "E7 + hex concentration penalty", "adopted: superseded by E17 (same play, safer clock)"),
     ("e15", "E7 + scarcity premium", "rejected: worse"),
     ("e16", "E7 + E14 + E6 + E8 combined", "neutral: not adopted"),
-    ("e17", "E14 with a wider clock margin (150 ms reserve, rule moves below 100 ms)", "adopted: submission candidate"),
+    ("e17", "E14 with a wider clock margin (150 ms reserve, rule moves below 100 ms)", "adopted: clock fix"),
+    ("s2", "team's other session: E7 + network re-ranks close calls (submitted)", "submitted: 0.672 F / 0.516 O"),
+    ("e18", "s2's re-ranker on E14 (our core)", "= s2"),
+    ("e18_g1.5e7", "E18 with re-rank gate 1.5e7", "= s2"),
+    ("e18_g6e7", "E18 with re-rank gate 6e7", "= s2"),
+    ("e19", "E18 with a network retrained on E18's own games", "stopped: no gain"),
 ]
 OPPONENTS = [("F", "F"), ("contender", "contender"), ("noisyF", "noisy F"), ("AB", "alpha-beta"),
              ("VPgreedy", "VP-greedy"), ("F-road", "F-road"), ("F-dev", "F-dev"), ("random", "random"),
-             ("e3", "E3"), ("e7", "E7"), ("e14", "E14")]
+             ("e3", "E3"), ("e7", "E7"), ("e14", "E14"), ("s2", "s2")]
 SHORT_NAME = {o: n for o, n in [("F", "F"), ("contender", "contender"), ("noisyF", "noisy F"), ("AB", "alpha-beta"),
               ("VPgreedy", "VP-greedy"), ("F-road", "F-road"), ("F-dev", "F-dev"), ("random", "random"),
               ("e3", "E3"), ("e7", "E7"), ("e14", "E14")]}
@@ -44,6 +49,8 @@ SHORT = {"f_copy": "F", "f_contender": "contender", "f_noisy": "noisyF", "alphab
 
 
 def short(p):
+    if "s2_e7_nn" in p or p.rstrip("/").endswith("agents/s2/agent.py"):
+        return "s2"
     if "submissions/" in p:  # a packaged zip's folder name, e.g. sub3_e7 -> zip E7
         return "zip " + os.path.basename(os.path.dirname(p)).split("_", 1)[-1]
     p = os.path.basename(os.path.dirname(p)) if p.endswith("agent.py") and "/agents/" in "/" + p else p
@@ -51,8 +58,19 @@ def short(p):
     return SHORT.get(p, p)
 
 
+def board_name(seed0):
+    if seed0 == 500000:
+        return "holdout boards"
+    if 700000 <= seed0 < 900000:
+        return f"HPC fresh boards {seed0}+"
+    return "test boards"
+
+
 def main():
     rows = [json.loads(line) for line in open(os.path.join(ROOT, "results", "runs.jsonl"))]
+    hpc = os.path.join(ROOT, "results", "hpc_runs.jsonl")  # pulled from the hpc-results branch
+    if os.path.exists(hpc):
+        rows += [dict(json.loads(line), hpc=True) for line in open(hpc)]
     main_cells, checks = {}, []
     for r in rows:
         if r.get("tag") == "smoke" or r["games"] < 200:
@@ -60,7 +78,7 @@ def main():
         a, b = short(r["a"]), short(r["b"])
         cell = dict(win=r["win_rate"], lo=r["lo"], hi=r["hi"], n=r["games"], over=r["a_over_budget"],
                     cpu=round(r["a_mean_cpu_ms"]), scale=r.get("cpu_scale", 1.0), seed0=r["seed0"], tag=r["tag"])
-        is_check = (r["seed0"] != 990000 or r.get("cpu_scale", 1.0) not in (1.0, 2.0)
+        is_check = (r.get("hpc") or r["seed0"] != 990000 or r.get("cpu_scale", 1.0) not in (1.0, 2.0)
                     or "submissions/" in r["a"] or r["tag"].startswith(("packaged", "newpool")))
         if a == "F" and r["tag"] == "E0":
             a = "F"
@@ -89,10 +107,10 @@ def main():
     with open(os.path.join(ROOT, "results", "dash_runs.json"), "w") as f:
         json.dump(flat, f)
     chk = [dict(check=f"{c['agent'].upper()} vs {SHORT_NAME.get(c['opp'], c['opp'])}, "
-                      f"{'holdout boards' if c['seed0'] == 500000 else 'test boards'}, clock x{c['scale']:g}"
+                      f"{board_name(c['seed0'])}, clock x{c['scale']:g}"
                       + (", packaged zip" if c["tag"].startswith("packaged") else ""),
                 agent=c["agent"].upper(), opponent=SHORT_NAME.get(c["opp"], c["opp"]),
-                boards="holdout" if c["seed0"] == 500000 else "test", clock=f"x{c['scale']:g}",
+                boards=board_name(c["seed0"]), clock=f"x{c['scale']:g}",
                 win=round(c["win"], 4), lo=round(c["lo"], 4), hi=round(c["hi"], 4), games=c["n"],
                 over_clock=c["over"]) for c in checks]
     with open(os.path.join(ROOT, "results", "dash_checks.json"), "w") as f:

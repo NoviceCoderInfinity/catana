@@ -1,0 +1,9 @@
+training on: /Users/anupam/Code/catan-hackathon-agent/experiments/nn_value/data/topk_20k.npz,data/r3_laptop.npz
+epoch 1  val logloss 0.4792  best 0.4791 (acc 0.752)
+epoch 2  val logloss 0.4777  best 0.4764 (acc 0.754)
+epoch 3  val logloss 0.4758  best 0.4752 (acc 0.756)
+epoch 4  val logloss 0.4762  best 0.4747 (acc 0.756)
+30000 games, 1460432 train / 127945 val positions, hidden 64, train 4.7 s -> agents/e19/weights.npz
+agents/e19/agent.py vs agents/s2/agent.py: 0.521 [0.490-0.552] (521/1000, no-winner 0) | A cpu mean 332 ms worst 1091 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 77 | 40s
+agents/e19/agent.py vs agents/f_copy/agent.py: 0.658 [0.628-0.687] (658/1000, no-winner 0) | A cpu mean 328 ms worst 1034 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 69 | 28s
+ROUND3_DONE
