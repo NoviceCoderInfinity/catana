@@ -85,3 +85,11 @@ E9 failure: the model predicts outcomes well (AUC 0.86) but ranks moves badly. I
 correlations in positions from decent play, not the effect of actions (e.g. "buildable nodes" has
 a negative weight, so it avoids the roads that create them), and the search visits positions
 unlike its data. Next: keep F's tiered evaluation and add the learned logit as a low tier (E10).
+
+## E8: expansion race (+1e7 x (my - opponent) production reachable with 0-1 roads)
+
+| Agent | vs F (1000) | vs contender | vs noisy F | vs alpha-beta | vs E3 | worst-half |
+|---|---|---|---|---|---|---|
+| E8 | 0.590 [0.559-0.620] | 0.610 | 0.690 | 0.593 | 0.510 | 0.551 |
+
+Neutral (3 of 5 matchups above E3, all within intervals): not adopted alone; combined with E7 in E11.
