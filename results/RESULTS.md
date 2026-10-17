@@ -216,3 +216,14 @@ E7 core). Measured in our arena, clock x2:
 
 Its own official-harness numbers: 0.695 vs F over 1000 (E7 0.615 on the same boards), 0 over budget
 at normal and half clock, 0.558 vs E7 head to head. s2 is the strongest agent the team has.
+
+## E18: s2's network re-ranker on our core with E14's weights
+
+| Match | Games | E18 win rate [95%] |
+|---|---|---|
+| E18 vs s2 | 1000 | 0.515 [0.484-0.546] |
+| E18 vs F, test boards | 1000 | 0.658 [0.628-0.687] |
+| E18 vs F, holdout boards | 1000 | 0.674 [0.644-0.702] (s2: 0.666 on the same boards) |
+
+E18 = s2 within noise (0 over clock, 0 errors, worst game 1057 ms at x2). The concentration
+feature adds little once the re-ranker decides close calls.
