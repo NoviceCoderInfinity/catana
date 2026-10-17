@@ -49,7 +49,11 @@ RES_BIAS = {"WHEAT": 1.25, "ORE": 1.2, "WOOD": 0.9, "BRICK": 0.9, "SHEEP": 0.75}
 
 class Config:
     def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None, opening=False,
-                 value_model=None, hybrid_scale=None):
+                 value_model=None, hybrid_scale=None, committee=None):
+        # committee: list of weight dicts {"f": {...}, "ext": {...}} (overrides on top of this config's
+        # weights). Every searched position is scored by each member; the move is chosen by summed
+        # ranks (Borda). Member 0 should be the main evaluation: it orders the beam.
+        self.committee = committee
         self.hybrid_scale = hybrid_scale  # if set: value = F+ext + hybrid_scale * learned logit
         self.value_model = value_model  # path to a learned P(win) model (tools/train_value.py); None = F + ext
         self.extensions = extensions
@@ -162,6 +166,19 @@ class Brain:
             self.value = LearnedValue(self.cfg.value_model)
         else:
             self.value = Evaluator(self.cfg)
+        self.K = None
+        if self.cfg.committee:
+            import copy
+            import numpy as np
+            members = []
+            for over in self.cfg.committee:
+                c = copy.copy(self.cfg)
+                c.f_weights = dict(self.cfg.f_weights, **over.get("f", {}))
+                c.ext_weights = dict(self.cfg.ext_weights, **over.get("ext", {}))
+                members.append(Evaluator(c))
+            self.K = len(members)
+            self.value = lambda game, me: np.array([m(game, me) for m in members])
+            self._np = np
         self.f_value = base_fn(DEFAULT_WEIGHTS)
         self.stats = dict(decisions=0, fallbacks=0, panic=0, nodes=0)
 
@@ -237,10 +254,10 @@ class Brain:
         for i, a in enumerate(actions):
             v, g = self.score_action(world, a, me)
             children.append([v, i, g])
-        if not self.cfg.search:
+        if not self.cfg.search and not self.K:
             return max(children, key=lambda c: c[0])[1]
         # deepen the most promising moves while our turn continues, until the budget is spent
-        children.sort(key=lambda c: -c[0])
+        children.sort(key=lambda c: -self._prim(c[0]))
         for depth in range(2, self.cfg.max_depth + 1):
             if time.process_time() > deadline:
                 break
@@ -250,15 +267,34 @@ class Brain:
                 if g is None or not self.my_turn_continues(g, me):
                     continue
                 v = self.best_continuation(g, me, depth - 1, deadline)
-                if v is not None and v > c[0]:
-                    c[0] = v
+                if v is not None and self._better(v, c[0]):
+                    c[0] = self._vmax(v, c[0])
                     improved = True
                 if time.process_time() > deadline:
                     break
-            children.sort(key=lambda c: -c[0])
+            children.sort(key=lambda c: -self._prim(c[0]))
             if not improved:
                 break
+        if self.K:
+            return self._borda(children)
         return children[0][1]
+
+    # scalar values (one evaluation) or vectors (committee): helpers
+    def _prim(self, v):
+        return v[0] if self.K else v
+
+    def _better(self, a, b):
+        return bool((a > b).any()) if self.K else a > b
+
+    def _vmax(self, a, b):
+        return self._np.maximum(a, b) if self.K else max(a, b)
+
+    def _borda(self, children):
+        np = self._np
+        V = np.stack([c[0] for c in children])            # (n_moves, K)
+        ranks = V.argsort(0).argsort(0).sum(1)            # higher = better, summed over members
+        best = max(range(len(children)), key=lambda j: (ranks[j], V[j, 0]))
+        return children[best][1]
 
     @staticmethod
     def my_turn_continues(game, me):
@@ -278,15 +314,18 @@ class Brain:
                 break
         if not scored:
             return None
-        scored.sort(key=lambda x: -x[0])
+        scored.sort(key=lambda x: -self._prim(x[0]))
         best = scored[0][0]
+        if self.K:  # each member keeps its own best continuation
+            for v, _ in scored[1:]:
+                best = self._np.maximum(best, v)
         if depth > 1:
             for v, g in scored[:max(1, self.cfg.beam // 2)]:
                 if g is None or not self.my_turn_continues(g, me) or time.process_time() > deadline:
                     continue
                 cv = self.best_continuation(g, me, depth - 1, deadline)
-                if cv is not None and cv > best:
-                    best = cv
+                if cv is not None and self._better(cv, best):
+                    best = self._vmax(cv, best)
         return best
 
     def score_action(self, game, action, me):
@@ -298,7 +337,7 @@ class Brain:
         if t == AT.BUY_DEVELOPMENT_CARD:
             deck = game.state.development_listdeck
             if not deck:
-                return float("-inf"), None
+                return (self._np.full(self.K, -1e30) if self.K else float("-inf")), None
             total = 0.0
             for card in sorted(set(deck)):
                 g = game.copy()
