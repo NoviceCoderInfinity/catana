@@ -14,3 +14,21 @@ CPU is A's mean per game, charged at x2 (scoring-machine emulation) unless noted
 | F | same-turn alpha-beta d2, unclocked | 200 | 0.480 [0.412-0.549] | searching opponent ~ F strength |
 
 Arena check: on the same 40 games, the arena and `catan_kit.evaluate` gave identical results (18/40).
+
+## E1-E3: extensions vs search (one change at a time), CPU charged x2
+
+| Agent | vs F (1000) | vs contender (400) | vs noisy F (400) | vs alpha-beta (400) | worst-half | CPU mean / worst |
+|---|---|---|---|---|---|---|
+| F (E0) | 0.492 | 0.545 | 0.632 | 0.480 | - | 64 ms x1 |
+| E1: F value + extensions, 1-ply | 0.463 [0.432-0.494] | 0.502 | 0.573 | 0.500 | 0.500 | 256 / 1154 ms |
+| E2: F value, whole-turn search | 0.506 [0.475-0.537] | 0.537 | 0.618 | 0.487 | 0.487 | 446 / 1287 ms |
+| **E3: extensions + search** | **0.584 [0.553-0.614]** | **0.610** | **0.705** | **0.570** | **0.570** | 443 / 1466 ms |
+| E3, clock charged x3 (stress) | 0.590 [0.541-0.637] (400) | | | | | 572 / 1425 ms, 0 over clock |
+
+Finding: neither part helps alone; together +9 pts vs F and better against every pool opponent.
+Search can find trade-then-build sequences, and the extended value scores what those sequences
+are for (road/army races, ports, discard risk). Suspected flaw in E1/E3: own VP cards weighted at
+F's VP scale (3e14), so a dev-card buy (20% VP card) outranks all production -> tested in E4.
+The CPU budget adapts to the machine: x3 clock gives the same win rate and no games over the clock.
+
+Submission 2 = E3 (`submissions/sub2_e3.zip`, core sha1 8c62ecd).
