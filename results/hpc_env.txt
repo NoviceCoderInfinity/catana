@@ -1,16 +1,14 @@
-# HPC round-3 data file r3_hpc_a.npz  (generated 2026-10-17 09:32:19Z)
+# HPC robustness sweep (s2 block, PARTIAL) env  (generated 2026-10-17 09:35:40Z)
 
-## (1) catanatron engine provenance (must show commit d3f4ad05...)
+## (1) catanatron engine provenance (commit d3f4ad05...)
 {"url":"https://github.com/bcollazo/catanatron.git","vcs_info":{"vcs":"git","commit_id":"d3f4ad05bb78d8b2309631d6d3cfa8fcb6fda816","requested_revision":"d3f4ad05bb78d8b2309631d6d3cfa8fcb6fda816"}}
 
 ## (2) catana HEAD
-c2c6e7dd65bbcf34aa681561a3101ec53609f220
+26b59f96a4e7882e561927ab962dae1544507eda
 
 ## (3) uptime at push time
- 15:02:19 up 5 days,  2:33,  6 users,  load average: 65.00, 77.41, 70.68
+ 15:05:40 up 5 days,  2:36,  6 users,  load average: 66.20, 74.23, 70.94
 
-## (4) data-generation command + summary
-nice -n 10 $PY tools/gen_e18.py --games 10000 --seed0 300000 --workers 12 --out data/r3_hpc_a.npz
-summary: 10000 games, 427292 positions x 130 features, 673.0 s wall, 12 workers, win frac 0.566
-file: data/r3_hpc_a.npz  (20.6 MiB)
-NOTE: s2 robustness sweep still running in parallel at this push; its results push separately.
+## (4) command + status
+nice -n 10 $PY tools/arena.py --a agents/s2/agent.py --b <9-opponent pool> --games 1000 --seed0 710000 --workers 12 --cpu-scale 1 --no-clock-b --tag hpc-robust-s2 >> results/hpc_robust.txt
+STATUS: STOPPED EARLY at 6/9 opponents (done: f_contender f_noisy alphabeta vp_greedy f_road f_dev; remaining: e3 e7 e14) to free the box for the priority e20-vs-s2 confirmation. No final pool-mean line yet; will complete s2 after e20.
