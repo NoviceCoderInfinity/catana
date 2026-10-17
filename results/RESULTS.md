@@ -248,3 +248,15 @@ Flat within noise: the s2/E18 family plateaus at ~66-67% vs F. Further gains nee
 
 HPC environment verified from results/hpc_env.txt on the hpc-results branch: catanatron at the
 pinned commit d3f4ad05, catana 8b47ae3, commands as specified. E18 and s2 are confirmed equal.
+
+## HPC confirmation runs (fresh boards 700000+, 2000 games each, clock x1 at scoring-machine speed)
+
+| Match | Win rate [95%] | Over clock | Errors |
+|---|---|---|---|
+| E18 vs s2 | 0.504 [0.483-0.526] | 0 | 0 |
+| E18 vs F | 0.647 [0.626-0.668] | 0 | 0 |
+| s2 vs F | 0.648 [0.627-0.669] | 0 | 0 |
+
+Verified from hpc_env.txt (hpc-results branch, commit 9431271): engine at d3f4ad05, catana 8b47ae3,
+exact commands and wall times recorded. On boards nobody tuned on, E18 and s2 are identical (~65% vs
+F), consistent with the laptop (E18 0.658 test / 0.674 holdout; s2 0.666 holdout).
