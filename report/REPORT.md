@@ -40,7 +40,9 @@ more than 7 cards, and dev cards in hand. Two terms came from our research into 
 **Learned tie-breaker** (built by our team's second workstream). A small MLP (130 compact features,
 64 hidden units) trained on self-play outcomes re-ranks the search's top two moves only when the
 search scores them within about one pip of production of each other. The network is never used to
-search, and never overrides a clear decision.
+search, and never overrides a clear decision. Our final agent (E20) averages five such networks
+(the original plus four trained on bootstrap samples of 30,000 self-play games), which steadies the
+tie-breaker: it beats the single-network agent 52.5% over 4000 games on three board sets.
 
 **Clock management.** The per-decision budget spends a fraction of the CPU banked above a reserve,
 so it adapts to whatever machine it runs on. Below a reserve the agent falls back to F's 1-ply move,
@@ -66,6 +68,7 @@ carry 95% Wilson intervals; 1000 games give about ±3 points. One change at a ti
 | E17 | E14 + wider clock margin | 0.618 | 0.497 vs E14 | adopted (clock) |
 | s2 | E7 + learned tie-breaker | 0.666 (holdout) | 0.575 vs E17 | submitted |
 | E18 | E14 + learned tie-breaker | 0.674 (holdout) | 0.504 vs s2 (2000) | = s2 |
+| E20 | E18 + ensemble of 5 tie-breaker networks | 0.659 | **0.525 vs s2** (4000) | adopted |
 
 **What failed, and why.** Each of these was measured on 1000 games against F plus the pool:
 
@@ -105,7 +108,8 @@ evaluation values what those sequences are for.
 - **Clock**: in the official harness with every limit halved (a machine twice as slow), the first
   versions overran in 1 of 200 games (12 to 20 random moves at the end of one long game) because
   the harness also charges receiving the observation. A wider reserve fixed it: 0 of 400 for E17,
-  0 of 400 for E18 (worst game 520 ms of 750). 0 faults in every run.
+  0 of 400 for E18 (worst game 520 ms of 750) and E20 (523 ms). 0 faults in every run.
+- **E20 vs s2**: 0.530, 0.517 and 0.526 on three board sets (4000 games, 0.525 [0.509, 0.540]).
 - **Leaderboard** (s2): 0.672 vs F, 0.516 vs O, 414 ms mean CPU, 0 games over the clock, 0 faults.
   Our local estimate of the F number was within its interval.
 
@@ -114,7 +118,8 @@ evaluation values what those sequences are for.
 1. **Shape matters more than size.** F's tiered evaluation, extended with a few well-chosen terms
    and a shallow search, beat everything learned end to end that we could train in a day.
 2. **Use learned models where they are reliable.** The same network that fails as an evaluation
-   helps as a tie-breaker between two moves the search already considers equal.
+   helps as a tie-breaker between two moves the search already considers equal, and an ensemble of
+   such networks helped more than retraining one on more data.
 3. **Measure on the official harness.** Our arena matched it game for game, but missed one clock
    cost that only showed in the official accounting at half limits.
 4. **Domain advice needs testing.** Of six strategy ideas from the research, two helped (denial,
