@@ -203,3 +203,16 @@ E17 arena check: vs F 0.618 [0.587-0.648] (1000), vs E14 0.497 (400): same stren
 E17 = submission candidate (`submissions/sub5_e17.zip`). Note for the report: the agent's search is
 CPU-time budgeted, so individual games are not bit-for-bit reproducible across machines or load;
 boards, dice and sampled hidden cards are.
+
+## External check: the team's other session's "s2" hybrid (E7 search + network re-ranks close calls)
+
+Agent: ~/Code/catan-hackathon-agent/submissions/s2_e7_nn (built by the team's other session from our
+E7 core). Measured in our arena, clock x2:
+
+| Match | Games | s2 win rate [95%] |
+|---|---|---|
+| s2 vs E17 (our best), test boards | 400 | **0.575 [0.526-0.623]** |
+| s2 vs F, holdout boards (500000+) | 1000 | **0.666 [0.636-0.695]** (E14 on the same boards: 0.598) |
+
+Its own official-harness numbers: 0.695 vs F over 1000 (E7 0.615 on the same boards), 0 over budget
+at normal and half clock, 0.558 vs E7 head to head. s2 is the strongest agent the team has.

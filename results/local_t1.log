@@ -1,1 +1,4 @@
 gen  0: mean-cand 0.595  best 0.598  top-3 0.595  sigma 0.28
+gen  1: mean-cand 0.603  best 0.618  top-3 0.614  sigma 0.28
+gen  2: mean-cand 0.603  best 0.652  top-3 0.642  sigma 0.28
+gen  3: mean-cand 0.540  best 0.563  top-3 0.562  sigma 0.28
