@@ -93,3 +93,22 @@ unlike its data. Next: keep F's tiered evaluation and add the learned logit as a
 | E8 | 0.590 [0.559-0.620] | 0.610 | 0.690 | 0.593 | 0.510 | 0.551 |
 
 Neutral (3 of 5 matchups above E3, all within intervals): not adopted alone; combined with E7 in E11.
+
+## E10: learned value as a low-tier term on top of E7 (400 games vs F, screen)
+
+| hybrid scale (x logit) | vs F |
+|---|---|
+| 3e6 | 0.535 [0.486-0.583] |
+| 1e7 | 0.435 [0.387-0.484] |
+| 3e7 | 0.255 [0.215-0.300] |
+
+Rejected: monotonically worse as the learned term gains weight (E7 alone: 0.608). The learned value
+predicts outcomes across games but ranks the near-identical successors of one decision badly.
+
+## E11: E7 + E8 (denial + expansion race)
+
+| Agent | vs F (1000) | vs contender | vs noisy F | vs alpha-beta | vs E3 | vs E7 | worst-half |
+|---|---|---|---|---|---|---|---|
+| E11 | 0.608 [0.577-0.638] | 0.623 | 0.705 | 0.573 | 0.520 | 0.512 | 0.516 |
+
+Equal to E7 within noise: the expansion race adds nothing on top of denial. Not adopted (simpler E7 kept).
