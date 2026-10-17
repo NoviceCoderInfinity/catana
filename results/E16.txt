@@ -1,1 +1,45 @@
 agents/e16/agent.py vs agents/f_copy/agent.py: 0.587 [0.556-0.617] (587/1000, no-winner 0) | A cpu mean 416 ms worst 1445 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 76 | 49s
+agents/e16/agent.py vs pool/f_contender.py: 0.613 [0.564-0.659] (245/400, no-winner 0) | A cpu mean 446 ms worst 1128 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 76 | 23s
+agents/e16/agent.py vs pool/f_noisy.py: 0.720 [0.674-0.762] (288/400, no-winner 0) | A cpu mean 448 ms worst 1159 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 79 | 22s
+agents/e16/agent.py vs pool/alphabeta.py: 0.595 [0.546-0.642] (238/400, no-winner 0) | A cpu mean 415 ms worst 1105 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 77 | 73s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 156, in play_one
+    a, b = _seat("a", path_a, clock_a, cpu_scale), _seat("b", path_b, clock_b, 1.0)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 146, in _seat
+    _SEATS[key] = LocalSeat(path, clocked, cpu_scale)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 63, in __init__
+    self.agent = load_agent(path)
+                 ^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 48, in load_agent
+    os.chdir(os.path.dirname(path))  # agents load files relative to their own directory
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/anupam/Code/catana/pool/vp_greedy.py pool/f_road.py pool'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/anupam/Code/catana/tools/arena.py", line 248, in <module>
+    main()
+  File "/Users/anupam/Code/catana/tools/arena.py", line 236, in main
+    res, _ = match_up(args.a, b, args.games, args.seed0, args.workers or None, clock_b=not args.no_clock_b,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/Code/catana/tools/arena.py", line 190, in match_up
+    recs = pool.map(play_one, jobs, chunksize=max(1, games // (workers * 4)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anupam/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/multiprocessing/pool.py", line 774, in get
+    raise self._value
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/anupam/Code/catana/pool/vp_greedy.py pool/f_road.py pool'

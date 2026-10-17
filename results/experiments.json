@@ -1,0 +1,1314 @@
+{
+ "opponents": [
+  [
+   "F",
+   "F"
+  ],
+  [
+   "contender",
+   "contender"
+  ],
+  [
+   "noisyF",
+   "noisy F"
+  ],
+  [
+   "AB",
+   "alpha-beta"
+  ],
+  [
+   "VPgreedy",
+   "VP-greedy"
+  ],
+  [
+   "F-road",
+   "F-road"
+  ],
+  [
+   "F-dev",
+   "F-dev"
+  ],
+  [
+   "random",
+   "random"
+  ],
+  [
+   "e3",
+   "E3"
+  ],
+  [
+   "e7",
+   "E7"
+  ],
+  [
+   "e14",
+   "E14"
+  ]
+ ],
+ "table": [
+  {
+   "key": "F",
+   "what": "F itself (catanatron ValueFunctionPlayer), the anchor",
+   "decision": "baseline",
+   "cells": {
+    "F": {
+     "win": 0.492,
+     "lo": 0.46110359363184095,
+     "hi": 0.5229576367455414,
+     "n": 1000,
+     "over": 0,
+     "cpu": 64,
+     "scale": 1.0,
+     "seed0": 990000,
+     "tag": "E0"
+    },
+    "contender": {
+     "win": 0.545,
+     "lo": 0.4960015667969213,
+     "hi": 0.5931422955491075,
+     "n": 400,
+     "over": 0,
+     "cpu": 65,
+     "scale": 1.0,
+     "seed0": 990000,
+     "tag": "E0"
+    },
+    "noisyF": {
+     "win": 0.6325,
+     "lo": 0.5841997778817278,
+     "hi": 0.6782793723593568,
+     "n": 400,
+     "over": 0,
+     "cpu": 76,
+     "scale": 1.0,
+     "seed0": 990000,
+     "tag": "E0"
+    },
+    "AB": {
+     "win": 0.48,
+     "lo": 0.4117904407948983,
+     "hi": 0.5489633994418346,
+     "n": 200,
+     "over": 0,
+     "cpu": 69,
+     "scale": 1.0,
+     "seed0": 990000,
+     "tag": "E0"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": {
+     "win": 1.0,
+     "lo": 0.9904873594003194,
+     "hi": 1.0,
+     "n": 400,
+     "over": 0,
+     "cpu": 81,
+     "scale": 1.0,
+     "seed0": 990000,
+     "tag": "E0"
+    },
+    "e3": null,
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e1",
+   "what": "F + our extensions, 1-ply (no search)",
+   "decision": "rejected: worse",
+   "cells": {
+    "F": {
+     "win": 0.463,
+     "lo": 0.4322951096837456,
+     "hi": 0.49398808081164747,
+     "n": 1000,
+     "over": 0,
+     "cpu": 256,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e1"
+    },
+    "contender": {
+     "win": 0.5025,
+     "lo": 0.4537104387832728,
+     "hi": 0.5512419980137288,
+     "n": 400,
+     "over": 0,
+     "cpu": 250,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e1"
+    },
+    "noisyF": {
+     "win": 0.5725,
+     "lo": 0.5235544015629189,
+     "hi": 0.6200662655501273,
+     "n": 400,
+     "over": 0,
+     "cpu": 270,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e1"
+    },
+    "AB": {
+     "win": 0.5,
+     "lo": 0.4512336165999552,
+     "hi": 0.5487663834000448,
+     "n": 400,
+     "over": 0,
+     "cpu": 277,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e1"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e2",
+   "what": "F + whole-turn search",
+   "decision": "rejected: no gain",
+   "cells": {
+    "F": {
+     "win": 0.506,
+     "lo": 0.47504829137433036,
+     "hi": 0.5369057858426329,
+     "n": 1000,
+     "over": 0,
+     "cpu": 446,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e2"
+    },
+    "contender": {
+     "win": 0.5375,
+     "lo": 0.4885129330720267,
+     "hi": 0.5857736188829973,
+     "n": 400,
+     "over": 0,
+     "cpu": 442,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e2"
+    },
+    "noisyF": {
+     "win": 0.6175,
+     "lo": 0.5689683892522508,
+     "hi": 0.6637961402068244,
+     "n": 400,
+     "over": 0,
+     "cpu": 484,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e2"
+    },
+    "AB": {
+     "win": 0.4875,
+     "lo": 0.4388676214712341,
+     "hi": 0.536370194543758,
+     "n": 400,
+     "over": 0,
+     "cpu": 469,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e2"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e3",
+   "what": "extensions + whole-turn search",
+   "decision": "adopted: submission 2",
+   "cells": {
+    "F": {
+     "win": 0.584,
+     "lo": 0.5531855021924276,
+     "hi": 0.6141715788450587,
+     "n": 1000,
+     "over": 0,
+     "cpu": 443,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e3"
+    },
+    "contender": {
+     "win": 0.61,
+     "lo": 0.5613705019046327,
+     "hi": 0.6565367171634375,
+     "n": 400,
+     "over": 0,
+     "cpu": 475,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e3"
+    },
+    "noisyF": {
+     "win": 0.705,
+     "lo": 0.6585280681391185,
+     "hi": 0.7475717492150123,
+     "n": 400,
+     "over": 0,
+     "cpu": 488,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e3"
+    },
+    "AB": {
+     "win": 0.57,
+     "lo": 0.521043416119755,
+     "hi": 0.6176248141962897,
+     "n": 400,
+     "over": 0,
+     "cpu": 479,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e3"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e4",
+   "what": "E3 with own VP cards at production scale",
+   "decision": "rejected: no difference",
+   "cells": {
+    "F": {
+     "win": 0.584,
+     "lo": 0.5531855021924276,
+     "hi": 0.6141715788450587,
+     "n": 1000,
+     "over": 0,
+     "cpu": 434,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e4"
+    },
+    "contender": {
+     "win": 0.61,
+     "lo": 0.5613705019046327,
+     "hi": 0.6565367171634375,
+     "n": 400,
+     "over": 0,
+     "cpu": 463,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e4"
+    },
+    "noisyF": {
+     "win": 0.685,
+     "lo": 0.6379004762565756,
+     "hi": 0.7285798467215427,
+     "n": 400,
+     "over": 0,
+     "cpu": 496,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e4"
+    },
+    "AB": {
+     "win": 0.5675,
+     "lo": 0.5185336742850802,
+     "hi": 0.6151821192339629,
+     "n": 400,
+     "over": 0,
+     "cpu": 454,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e4"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.495,
+     "lo": 0.44628359498707637,
+     "hi": 0.5438115314189205,
+     "n": 400,
+     "over": 0,
+     "cpu": 438,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e4"
+    },
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e5",
+   "what": "E3 + hand-written opening planner",
+   "decision": "rejected: worse",
+   "cells": {
+    "F": {
+     "win": 0.55,
+     "lo": 0.5190321378373477,
+     "hi": 0.5805851723040134,
+     "n": 1000,
+     "over": 0,
+     "cpu": 439,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e5"
+    },
+    "contender": {
+     "win": 0.55,
+     "lo": 0.5010000980193108,
+     "hi": 0.5980486379207213,
+     "n": 400,
+     "over": 0,
+     "cpu": 449,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e5"
+    },
+    "noisyF": {
+     "win": 0.645,
+     "lo": 0.5969295604595849,
+     "hi": 0.6903117737665078,
+     "n": 400,
+     "over": 0,
+     "cpu": 488,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e5"
+    },
+    "AB": {
+     "win": 0.52,
+     "lo": 0.4710820210989227,
+     "hi": 0.5685374732770901,
+     "n": 400,
+     "over": 0,
+     "cpu": 455,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e5"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.4225,
+     "lo": 0.375054573432128,
+     "hi": 0.4714198858608225,
+     "n": 400,
+     "over": 0,
+     "cpu": 444,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e5"
+    },
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e6",
+   "what": "E3 + resource weights (wheat/ore up, sheep down)",
+   "decision": "rejected: no gain",
+   "cells": {
+    "F": {
+     "win": 0.573,
+     "lo": 0.5421198333410192,
+     "hi": 0.6033214394653678,
+     "n": 1000,
+     "over": 0,
+     "cpu": 481,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e6"
+    },
+    "contender": {
+     "win": 0.59,
+     "lo": 0.5411663599855963,
+     "hi": 0.6371213647064611,
+     "n": 400,
+     "over": 0,
+     "cpu": 461,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e6"
+    },
+    "noisyF": {
+     "win": 0.6875,
+     "lo": 0.6404735607938833,
+     "hi": 0.7309591989812364,
+     "n": 400,
+     "over": 0,
+     "cpu": 503,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e6"
+    },
+    "AB": {
+     "win": 0.585,
+     "lo": 0.5361280807400124,
+     "hi": 0.6322547703580419,
+     "n": 400,
+     "over": 0,
+     "cpu": 456,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e6"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.485,
+     "lo": 0.4363980471740593,
+     "hi": 0.5338873320439311,
+     "n": 400,
+     "over": 0,
+     "cpu": 451,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e6"
+    },
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e7",
+   "what": "E3 + opponent denial (bonus per resource it cannot produce)",
+   "decision": "adopted: current best",
+   "cells": {
+    "F": {
+     "win": 0.608,
+     "lo": 0.577383077246373,
+     "hi": 0.6377903126589666,
+     "n": 1000,
+     "over": 0,
+     "cpu": 465,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e7"
+    },
+    "contender": {
+     "win": 0.62,
+     "lo": 0.5715036398060113,
+     "hi": 0.6662133264500655,
+     "n": 400,
+     "over": 0,
+     "cpu": 496,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e7"
+    },
+    "noisyF": {
+     "win": 0.72,
+     "lo": 0.6740651379481614,
+     "hi": 0.761749300187979,
+     "n": 400,
+     "over": 0,
+     "cpu": 518,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e7"
+    },
+    "AB": {
+     "win": 0.585,
+     "lo": 0.5361280807400124,
+     "hi": 0.6322547703580419,
+     "n": 400,
+     "over": 0,
+     "cpu": 469,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e7"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.515,
+     "lo": 0.46611266795606887,
+     "hi": 0.5636019528259407,
+     "n": 400,
+     "over": 0,
+     "cpu": 478,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e7"
+    },
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e8",
+   "what": "E3 + expansion race",
+   "decision": "neutral",
+   "cells": {
+    "F": {
+     "win": 0.59,
+     "lo": 0.5592278714615878,
+     "hi": 0.620083286792862,
+     "n": 1000,
+     "over": 0,
+     "cpu": 477,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e8"
+    },
+    "contender": {
+     "win": 0.61,
+     "lo": 0.5613705019046327,
+     "hi": 0.6565367171634375,
+     "n": 400,
+     "over": 0,
+     "cpu": 480,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e8"
+    },
+    "noisyF": {
+     "win": 0.69,
+     "lo": 0.6430481575959021,
+     "hi": 0.7333370389762192,
+     "n": 400,
+     "over": 0,
+     "cpu": 502,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e8"
+    },
+    "AB": {
+     "win": 0.5925,
+     "lo": 0.5436874000695945,
+     "hi": 0.6395527614194646,
+     "n": 400,
+     "over": 0,
+     "cpu": 494,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e8"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.51,
+     "lo": 0.4611481516482723,
+     "hi": 0.558661595539734,
+     "n": 400,
+     "over": 0,
+     "cpu": 508,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e8"
+    },
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e10_3e6",
+   "what": "E7 + learned value as tie-breaker (x3e6)",
+   "decision": "rejected: worse",
+   "cells": {
+    "F": {
+     "win": 0.535,
+     "lo": 0.4860191592087707,
+     "hi": 0.5833149559492518,
+     "n": 400,
+     "over": 0,
+     "cpu": 678,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e10-screen"
+    },
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e10_1e7",
+   "what": "E7 + learned value as tie-breaker (x1e7)",
+   "decision": "rejected: worse",
+   "cells": {
+    "F": {
+     "win": 0.435,
+     "lo": 0.3872618167504356,
+     "hi": 0.4839748265275229,
+     "n": 400,
+     "over": 0,
+     "cpu": 636,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e10-screen"
+    },
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e10_3e7",
+   "what": "E7 + learned value as tie-breaker (x3e7)",
+   "decision": "rejected: worse",
+   "cells": {
+    "F": {
+     "win": 0.255,
+     "lo": 0.21475600851610616,
+     "hi": 0.2999051853777373,
+     "n": 400,
+     "over": 0,
+     "cpu": 630,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e10-screen"
+    },
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null
+   }
+  },
+  {
+   "key": "e11",
+   "what": "E7 + E8",
+   "decision": "neutral: = E7",
+   "cells": {
+    "F": {
+     "win": 0.608,
+     "lo": 0.577383077246373,
+     "hi": 0.6377903126589666,
+     "n": 1000,
+     "over": 0,
+     "cpu": 487,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e11"
+    },
+    "contender": {
+     "win": 0.6225,
+     "lo": 0.5740402091679837,
+     "hi": 0.6686291938850946,
+     "n": 400,
+     "over": 0,
+     "cpu": 466,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e11"
+    },
+    "noisyF": {
+     "win": 0.705,
+     "lo": 0.6585280681391185,
+     "hi": 0.7475717492150123,
+     "n": 400,
+     "over": 0,
+     "cpu": 490,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e11"
+    },
+    "AB": {
+     "win": 0.5725,
+     "lo": 0.5235544015629189,
+     "hi": 0.6200662655501273,
+     "n": 400,
+     "over": 0,
+     "cpu": 461,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e11"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.52,
+     "lo": 0.4710820210989227,
+     "hi": 0.5685374732770901,
+     "n": 400,
+     "over": 0,
+     "cpu": 477,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e11"
+    },
+    "e7": {
+     "win": 0.5125,
+     "lo": 0.463629805456242,
+     "hi": 0.5611323785287659,
+     "n": 400,
+     "over": 0,
+     "cpu": 495,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e11"
+    },
+    "e14": null
+   }
+  },
+  {
+   "key": "e12",
+   "what": "committee of 5 evaluations, Borda vote",
+   "decision": "rejected: worse, over clock",
+   "cells": {
+    "F": {
+     "win": 0.564,
+     "lo": 0.5330775678917667,
+     "hi": 0.5944325890891751,
+     "n": 1000,
+     "over": 3,
+     "cpu": 740,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e12"
+    },
+    "contender": {
+     "win": 0.5925,
+     "lo": 0.5436874000695945,
+     "hi": 0.6395527614194646,
+     "n": 400,
+     "over": 1,
+     "cpu": 754,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e12"
+    },
+    "noisyF": {
+     "win": 0.6575,
+     "lo": 0.6096937475435954,
+     "hi": 0.7023097706675051,
+     "n": 400,
+     "over": 0,
+     "cpu": 786,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e12"
+    },
+    "AB": {
+     "win": 0.57,
+     "lo": 0.521043416119755,
+     "hi": 0.6176248141962897,
+     "n": 400,
+     "over": 1,
+     "cpu": 757,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e12"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.455,
+     "lo": 0.4068577044508926,
+     "hi": 0.5039984332030787,
+     "n": 400,
+     "over": 0,
+     "cpu": 777,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e12"
+    },
+    "e7": {
+     "win": 0.4625,
+     "lo": 0.4142263811170028,
+     "hi": 0.5114870669279734,
+     "n": 400,
+     "over": 1,
+     "cpu": 789,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e12"
+    },
+    "e14": null
+   }
+  },
+  {
+   "key": "e13",
+   "what": "E7 + opening search with the full evaluation",
+   "decision": "rejected: worse",
+   "cells": {
+    "F": {
+     "win": 0.606,
+     "lo": 0.5753637323648315,
+     "hi": 0.6358249651348538,
+     "n": 1000,
+     "over": 0,
+     "cpu": 554,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e13"
+    },
+    "contender": {
+     "win": 0.6125,
+     "lo": 0.5639018250228361,
+     "hi": 0.6589578308422358,
+     "n": 400,
+     "over": 0,
+     "cpu": 568,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e13"
+    },
+    "noisyF": {
+     "win": 0.6875,
+     "lo": 0.6404735607938833,
+     "hi": 0.7309591989812364,
+     "n": 400,
+     "over": 0,
+     "cpu": 585,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e13"
+    },
+    "AB": {
+     "win": 0.5525,
+     "lo": 0.5035012013389867,
+     "hi": 0.6004999713980469,
+     "n": 400,
+     "over": 0,
+     "cpu": 541,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e13"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.475,
+     "lo": 0.4265318481465433,
+     "hi": 0.5239437838834407,
+     "n": 400,
+     "over": 0,
+     "cpu": 584,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e13"
+    },
+    "e7": {
+     "win": 0.47,
+     "lo": 0.42160601793747937,
+     "hi": 0.5189647404985014,
+     "n": 400,
+     "over": 0,
+     "cpu": 574,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e13"
+    },
+    "e14": null
+   }
+  },
+  {
+   "key": "e14",
+   "what": "E7 + hex concentration penalty",
+   "decision": "neutral: candidate",
+   "cells": {
+    "F": {
+     "win": 0.616,
+     "lo": 0.5854657662994249,
+     "hi": 0.6456463932285326,
+     "n": 1000,
+     "over": 0,
+     "cpu": 460,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e14"
+    },
+    "contender": {
+     "win": 0.61,
+     "lo": 0.5613705019046327,
+     "hi": 0.6565367171634375,
+     "n": 400,
+     "over": 0,
+     "cpu": 474,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e14"
+    },
+    "noisyF": {
+     "win": 0.7425,
+     "lo": 0.6974839488186009,
+     "hi": 0.7829024204905541,
+     "n": 400,
+     "over": 0,
+     "cpu": 517,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e14"
+    },
+    "AB": {
+     "win": 0.585,
+     "lo": 0.5361280807400124,
+     "hi": 0.6322547703580419,
+     "n": 400,
+     "over": 0,
+     "cpu": 461,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e14"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.51,
+     "lo": 0.4611481516482723,
+     "hi": 0.558661595539734,
+     "n": 400,
+     "over": 0,
+     "cpu": 486,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e14"
+    },
+    "e7": {
+     "win": 0.5,
+     "lo": 0.4512336165999552,
+     "hi": 0.5487663834000448,
+     "n": 400,
+     "over": 0,
+     "cpu": 488,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e14"
+    },
+    "e14": null
+   }
+  },
+  {
+   "key": "e15",
+   "what": "E7 + scarcity premium",
+   "decision": "rejected: worse",
+   "cells": {
+    "F": {
+     "win": 0.598,
+     "lo": 0.5672916198330558,
+     "hi": 0.6279583080440116,
+     "n": 1000,
+     "over": 0,
+     "cpu": 477,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e15"
+    },
+    "contender": {
+     "win": 0.5875,
+     "lo": 0.5386465880248711,
+     "hi": 0.634688699870185,
+     "n": 400,
+     "over": 0,
+     "cpu": 504,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e15"
+    },
+    "noisyF": {
+     "win": 0.735,
+     "lo": 0.6896620712769463,
+     "hi": 0.7758669876412037,
+     "n": 400,
+     "over": 0,
+     "cpu": 543,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e15"
+    },
+    "AB": {
+     "win": 0.565,
+     "lo": 0.516025173472477,
+     "hi": 0.6127381832495644,
+     "n": 400,
+     "over": 0,
+     "cpu": 497,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e15"
+    },
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": {
+     "win": 0.485,
+     "lo": 0.4363980471740593,
+     "hi": 0.5338873320439311,
+     "n": 400,
+     "over": 0,
+     "cpu": 493,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e15"
+    },
+    "e7": {
+     "win": 0.4675,
+     "lo": 0.41914492339919235,
+     "hi": 0.5164733982397869,
+     "n": 400,
+     "over": 0,
+     "cpu": 483,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e15"
+    },
+    "e14": null
+   }
+  },
+  {
+   "key": "e16",
+   "what": "E7 + E14 + E6 + E8 combined",
+   "decision": "in progress",
+   "cells": {
+    "F": {
+     "win": 0.587,
+     "lo": 0.5562061061222425,
+     "hi": 0.6171280135237254,
+     "n": 1000,
+     "over": 0,
+     "cpu": 416,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e16"
+    },
+    "contender": {
+     "win": 0.6125,
+     "lo": 0.5639018250228361,
+     "hi": 0.6589578308422358,
+     "n": 400,
+     "over": 0,
+     "cpu": 446,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e16"
+    },
+    "noisyF": {
+     "win": 0.72,
+     "lo": 0.6740651379481614,
+     "hi": 0.761749300187979,
+     "n": 400,
+     "over": 0,
+     "cpu": 448,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e16"
+    },
+    "AB": {
+     "win": 0.595,
+     "lo": 0.5462097118377427,
+     "hi": 0.6419828864483179,
+     "n": 400,
+     "over": 0,
+     "cpu": 415,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e16"
+    },
+    "VPgreedy": {
+     "win": 1.0,
+     "lo": 0.9904873594003194,
+     "hi": 1.0,
+     "n": 400,
+     "over": 0,
+     "cpu": 597,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e16"
+    },
+    "F-road": {
+     "win": 0.995,
+     "lo": 0.9819547100278873,
+     "hi": 0.9986277757784289,
+     "n": 400,
+     "over": 0,
+     "cpu": 594,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e16"
+    },
+    "F-dev": {
+     "win": 0.685,
+     "lo": 0.6379004762565756,
+     "hi": 0.7285798467215427,
+     "n": 400,
+     "over": 0,
+     "cpu": 584,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e16"
+    },
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null
+   }
+  }
+ ],
+ "checks": [
+  {
+   "agent": "e3",
+   "opp": "F",
+   "win": 0.59,
+   "lo": 0.5411663599855963,
+   "hi": 0.6371213647064611,
+   "n": 400,
+   "over": 0,
+   "cpu": 572,
+   "scale": 3.0,
+   "seed0": 990000,
+   "tag": "e3-stress-x3"
+  },
+  {
+   "agent": "agent",
+   "opp": "F",
+   "win": 0.5925,
+   "lo": 0.5436874000695945,
+   "hi": 0.6395527614194646,
+   "n": 400,
+   "over": 0,
+   "cpu": 466,
+   "scale": 2.0,
+   "seed0": 990000,
+   "tag": "packaged-check"
+  },
+  {
+   "agent": "agent",
+   "opp": "F",
+   "win": 0.63,
+   "lo": 0.5816578813462162,
+   "hi": 0.6758688320978669,
+   "n": 400,
+   "over": 0,
+   "cpu": 489,
+   "scale": 2.0,
+   "seed0": 990000,
+   "tag": "packaged-check"
+  },
+  {
+   "agent": "e7",
+   "opp": "F",
+   "win": 0.589,
+   "lo": 0.5582204870707944,
+   "hi": 0.6190983249808281,
+   "n": 1000,
+   "over": 0,
+   "cpu": 459,
+   "scale": 2.0,
+   "seed0": 500000,
+   "tag": "e7-holdout"
+  },
+  {
+   "agent": "e7",
+   "opp": "F",
+   "win": 0.6375,
+   "lo": 0.589287613174928,
+   "hi": 0.6830964106601597,
+   "n": 400,
+   "over": 0,
+   "cpu": 604,
+   "scale": 3.0,
+   "seed0": 990000,
+   "tag": "e7-stress-x3"
+  },
+  {
+   "agent": "e3",
+   "opp": "F",
+   "win": 0.556,
+   "lo": 0.5250485919968327,
+   "hi": 0.5865227953614917,
+   "n": 1000,
+   "over": 0,
+   "cpu": 454,
+   "scale": 2.0,
+   "seed0": 500000,
+   "tag": "e3-holdout"
+  },
+  {
+   "agent": "e7",
+   "opp": "VPgreedy",
+   "win": 0.9975,
+   "lo": 0.9859763590327523,
+   "hi": 0.9995585635705656,
+   "n": 400,
+   "over": 0,
+   "cpu": 611,
+   "scale": 2.0,
+   "seed0": 990000,
+   "tag": "newpool-e7"
+  },
+  {
+   "agent": "e7",
+   "opp": "F-road",
+   "win": 0.9975,
+   "lo": 0.9859763590327523,
+   "hi": 0.9995585635705656,
+   "n": 400,
+   "over": 0,
+   "cpu": 625,
+   "scale": 2.0,
+   "seed0": 990000,
+   "tag": "newpool-e7"
+  },
+  {
+   "agent": "e7",
+   "opp": "F-dev",
+   "win": 0.63,
+   "lo": 0.5816578813462162,
+   "hi": 0.6758688320978669,
+   "n": 400,
+   "over": 0,
+   "cpu": 588,
+   "scale": 2.0,
+   "seed0": 990000,
+   "tag": "newpool-e7"
+  }
+ ],
+ "total_games": 46400
+}
