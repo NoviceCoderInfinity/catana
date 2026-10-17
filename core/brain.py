@@ -42,8 +42,9 @@ EXT_WEIGHTS = dict(
 
 
 class Config:
-    def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None):
+    def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None, opening=False):
         self.extensions = extensions
+        self.opening = opening  # plan the two initial settlements as a pair (core/opening.py)
         self.search = search
         self.beam = beam
         self.max_depth = max_depth
@@ -174,6 +175,12 @@ class Brain:
         deadline = t0 + self.budget(obs)
         me = obs.me
         world = obs.sample_world(self.rng)
+        if self.cfg.opening and world.state.is_initial_build_phase:
+            cands = [a.value for a in actions if a.action_type == AT.BUILD_SETTLEMENT]
+            if len(cands) == len(actions):
+                from opening import choose_settlement
+                node = choose_settlement(world, me, cands)
+                return next(i for i, a in enumerate(actions) if a.value == node)
         # level 1: every legal move, scored statically (chance moves by expectation)
         children = []
         for i, a in enumerate(actions):

@@ -32,3 +32,13 @@ F's VP scale (3e14), so a dev-card buy (20% VP card) outranks all production -> 
 The CPU budget adapts to the machine: x3 clock gives the same win rate and no games over the clock.
 
 Submission 2 = E3 (`submissions/sub2_e3.zip`, core sha1 8c62ecd).
+
+## E4: own VP cards at production scale (1e8) instead of VP scale (3e14)
+
+| Agent | vs F (1000) | vs contender | vs noisy F | vs alpha-beta | vs E3 | worst-half |
+|---|---|---|---|---|---|---|
+| E4 | 0.584 [0.553-0.614] | 0.610 | 0.685 | 0.568 | 0.495 | 0.531 (pool incl. E3) |
+
+Not adopted: no difference from E3 (same boards and dice, so near-identical games; 0.495 head to
+head). The hypothesis that the VP-card scale caused E1's loss is rejected: both versions buy a dev
+card whenever nothing better is affordable. E1's loss remains unexplained; E3 stays the reference.
