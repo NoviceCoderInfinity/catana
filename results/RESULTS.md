@@ -196,6 +196,7 @@ unpickling the observation, which our arena does not.
 | Agent | Games | vs F | Games over budget | Worst game CPU | Errors |
 |---|---|---|---|---|---|
 | E14 (reserve 60 ms, panic 25 ms) | 200 | 0.630 | **1** (20 random moves at the end of one long game) | 750.7 ms | 0 / 9635 |
+| E7 (reserve 60 ms, panic 25 ms) | 200 | 0.655 | **1** (12 random moves at the end of one long game) | 750.5 ms | 0 / 9937 |
 | **E17 (reserve 150 ms, panic 100 ms)** | **400** | **0.633** | **0** | 737.1 ms | 0 / 19210 |
 
 E17 arena check: vs F 0.618 [0.587-0.648] (1000), vs E14 0.497 (400): same strength.
