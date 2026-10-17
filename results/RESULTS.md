@@ -186,3 +186,44 @@ threat (99-100%); F-dev (dev cards/army) is the hardest, 63-69%, the weakest mat
 E14 adopted as the new best: the first head-to-head result whose interval clears 50%. Pooled with
 the test-board head to head (0.500 over 400): 735/1400 = 0.525. The concentration penalty (robber
 risk of depending on one hex, from the strategy research) is the second research item that helped.
+
+## Clock compliance in the official harness, and E17
+
+Official `catan_kit` harness (`evaluate.run`) with every CPU limit halved (base 150 ms, +6.25 ms
+per decision, max 750 ms) = a core twice as slow as this laptop. The official clock also charges
+unpickling the observation, which our arena does not.
+
+| Agent | Games | vs F | Games over budget | Worst game CPU | Errors |
+|---|---|---|---|---|---|
+| E14 (reserve 60 ms, panic 25 ms) | 200 | 0.630 | **1** (20 random moves at the end of one long game) | 750.7 ms | 0 / 9635 |
+| E7 (reserve 60 ms, panic 25 ms) | 200 | 0.655 | **1** (12 random moves at the end of one long game) | 750.5 ms | 0 / 9937 |
+| **E17 (reserve 150 ms, panic 100 ms)** | **400** | **0.633** | **0** | 737.1 ms | 0 / 19210 |
+
+E17 arena check: vs F 0.618 [0.587-0.648] (1000), vs E14 0.497 (400): same strength.
+E17 = submission candidate (`submissions/sub5_e17.zip`). Note for the report: the agent's search is
+CPU-time budgeted, so individual games are not bit-for-bit reproducible across machines or load;
+boards, dice and sampled hidden cards are.
+
+## External check: the team's other session's "s2" hybrid (E7 search + network re-ranks close calls)
+
+Agent: ~/Code/catan-hackathon-agent/submissions/s2_e7_nn (built by the team's other session from our
+E7 core). Measured in our arena, clock x2:
+
+| Match | Games | s2 win rate [95%] |
+|---|---|---|
+| s2 vs E17 (our best), test boards | 400 | **0.575 [0.526-0.623]** |
+| s2 vs F, holdout boards (500000+) | 1000 | **0.666 [0.636-0.695]** (E14 on the same boards: 0.598) |
+
+Its own official-harness numbers: 0.695 vs F over 1000 (E7 0.615 on the same boards), 0 over budget
+at normal and half clock, 0.558 vs E7 head to head. s2 is the strongest agent the team has.
+
+## E18: s2's network re-ranker on our core with E14's weights
+
+| Match | Games | E18 win rate [95%] |
+|---|---|---|
+| E18 vs s2 | 1000 | 0.515 [0.484-0.546] |
+| E18 vs F, test boards | 1000 | 0.658 [0.628-0.687] |
+| E18 vs F, holdout boards | 1000 | 0.674 [0.644-0.702] (s2: 0.666 on the same boards) |
+
+E18 = s2 within noise (0 over clock, 0 errors, worst game 1057 ms at x2). The concentration
+feature adds little once the re-ranker decides close calls.

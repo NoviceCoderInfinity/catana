@@ -949,7 +949,7 @@
   {
    "key": "e14",
    "what": "E7 + hex concentration penalty",
-   "decision": "adopted: current best",
+   "decision": "adopted: superseded by E17 (same play, safer clock)",
    "cells": {
     "F": {
      "win": 0.616,
@@ -1219,6 +1219,44 @@
      "tag": "e16"
     }
    }
+  },
+  {
+   "key": "e17",
+   "what": "E14 with a wider clock margin (150 ms reserve, rule moves below 100 ms)",
+   "decision": "adopted: submission candidate",
+   "cells": {
+    "F": {
+     "win": 0.618,
+     "lo": 0.5874877734491345,
+     "hi": 0.6476090784844774,
+     "n": 1000,
+     "over": 0,
+     "cpu": 437,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e17"
+    },
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": {
+     "win": 0.4975,
+     "lo": 0.44875800198627125,
+     "hi": 0.5462895612167272,
+     "n": 400,
+     "over": 0,
+     "cpu": 476,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e17"
+    }
+   }
   }
  ],
  "checks": [
@@ -1405,5 +1443,5 @@
    "tag": "e14-vs-e7-holdout"
   }
  ],
- "total_games": 50800
+ "total_games": 52200
 }

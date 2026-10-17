@@ -51,7 +51,11 @@ RES_BIAS = {"WHEAT": 1.25, "ORE": 1.2, "WOOD": 0.9, "BRICK": 0.9, "SHEEP": 0.75}
 
 class Config:
     def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None, opening=False,
-                 value_model=None, hybrid_scale=None, committee=None, opening_search=False):
+                 value_model=None, hybrid_scale=None, committee=None, opening_search=False,
+                 reserve=0.06, panic=0.025):
+        # clock safety: keep `reserve` seconds of the allowance unspent by search, and switch to the
+        # copy-free rule move below `panic` seconds (covers per-decision harness costs in long games)
+        self.reserve, self.panic = reserve, panic
         # opening_search: for initial settlements, simulate the rest of the setup (our road, the
         # opponent's greedy replies by our own evaluation from its side, our next pick) and score
         # the final setup position, instead of scoring the settlement alone
@@ -227,7 +231,7 @@ class Brain:
         left = obs.cpu_left
         if left is None:
             return 0.010
-        return max(0.0, min(0.15, 0.5 * (left - 0.06)))
+        return max(0.0, min(0.15, 0.5 * (left - self.cfg.reserve)))
 
     # ---------------------------------------------------------------- decide
     def decide(self, obs, playable_actions):
@@ -239,7 +243,7 @@ class Brain:
         self._last_turn = obs.turn
         try:
             left = obs.cpu_left
-            if left is not None and left < 0.025:
+            if left is not None and left < self.cfg.panic:
                 self.stats["panic"] += 1
                 return self.rule_move(obs, playable_actions)
             return self.search_move(obs, playable_actions)

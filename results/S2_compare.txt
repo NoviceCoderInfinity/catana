@@ -1,0 +1,2 @@
+../catan-hackathon-agent/submissions/s2_e7_nn/agent.py vs agents/e17/agent.py: 0.575 [0.526-0.623] (230/400, no-winner 0) | A cpu mean 378 ms worst 1062 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 78 | 56s
+../catan-hackathon-agent/submissions/s2_e7_nn/agent.py vs agents/f_copy/agent.py: 0.666 [0.636-0.695] (666/1000, no-winner 0) | A cpu mean 334 ms worst 1195 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 68 | 94s
