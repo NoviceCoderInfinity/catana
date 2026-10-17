@@ -84,6 +84,11 @@ carry 95% Wilson intervals; 1000 games give about ±3 points. One change at a ti
   expansion race, and a scarcity premium. Combining the neutral ones (E16) did not help either.
 - *Weight tuning* by an evolution strategy on two machines found no candidate beyond noise
   (e.g. 0.639 vs 0.638 for the unchanged weights).
+- *A third round of network training* on 10,000 games in which our own search proposed the moves
+  (expert iteration, E19): 0.521 vs s2 and 0.658 vs F, identical to the network it replaced.
+  The tie-breaker's gain seems to come from the gating, not from more or better-matched data.
+- *Re-rank gate*: re-ranking when the top two moves are within 1.5e7, 3e7 or 6e7 of each other
+  gave 0.525, 0.515 and 0.516 vs s2, flat within noise.
 
 **Search and evaluation interact.** Neither the extra terms nor the search helped alone (E1, E2);
 together they gave +9 points (E3). Search finds trade-then-build sequences, and the extended
