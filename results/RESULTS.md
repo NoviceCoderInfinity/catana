@@ -42,3 +42,15 @@ Submission 2 = E3 (`submissions/sub2_e3.zip`, core sha1 8c62ecd).
 Not adopted: no difference from E3 (same boards and dice, so near-identical games; 0.495 head to
 head). The hypothesis that the VP-card scale caused E1's loss is rejected: both versions buy a dev
 card whenever nothing better is affordable. E1's loss remains unexplained; E3 stays the reference.
+
+## E5: opening planner (pair planning with static pip/variety/port values)
+
+| Agent | vs F (1000) | vs contender | vs noisy F | vs alpha-beta | vs E3 | worst-half |
+|---|---|---|---|---|---|---|
+| E5 | 0.550 [0.519-0.581] | 0.550 | 0.645 | 0.520 | **0.422 [0.375-0.471]** | 0.471 |
+
+Rejected: worse than E3 everywhere, and loses 42% head to head. The static node value (pips x
+resource bias + variety + ports) ignores what F's evaluation sees at placement time (reachable
+production for expansion, buildable nodes, enemy production). Lesson: the opening matters a lot
+(an 8-point swing head to head), but a hand-written planner is worse than the evaluation-based
+1-ply choice. A better opening should reuse the full evaluation (e.g. pair search scored by it).
