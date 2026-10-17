@@ -1,0 +1,10 @@
+agents/e18/agent.py vs pool/f_contender.py: 0.694 [0.665-0.722] (694/1000, no-winner 0) | A cpu mean 446 ms worst 1343 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 74 | 59s
+agents/e18/agent.py vs pool/f_noisy.py: 0.774 [0.747-0.799] (774/1000, no-winner 0) | A cpu mean 457 ms worst 1297 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 75 | 61s
+agents/e18/agent.py vs pool/alphabeta.py: 0.663 [0.633-0.692] (663/1000, no-winner 0) | A cpu mean 465 ms worst 1362 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 75 | 273s
+agents/e18/agent.py vs pool/vp_greedy.py: 1.000 [0.996-1.000] (1000/1000, no-winner 0) | A cpu mean 512 ms worst 1334 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 69 | 100s
+agents/e18/agent.py vs pool/f_road.py: 0.994 [0.987-0.997] (994/1000, no-winner 0) | A cpu mean 528 ms worst 1415 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 82 | 84s
+agents/e18/agent.py vs pool/f_dev.py: 0.723 [0.694-0.750] (723/1000, no-winner 0) | A cpu mean 531 ms worst 1370 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 84 | 90s
+agents/e18/agent.py vs agents/e3/agent.py: 0.592 [0.561-0.622] (592/1000, no-winner 0) | A cpu mean 485 ms worst 1423 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 84 | 110s
+agents/e18/agent.py vs agents/e7/agent.py: 0.574 [0.543-0.604] (574/1000, no-winner 0) | A cpu mean 488 ms worst 1340 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 85 | 115s
+agents/e18/agent.py vs agents/e14/agent.py: 0.549 [0.518-0.580] (549/1000, no-winner 0) | A cpu mean 492 ms worst 1339 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 85 | 125s
+pool mean 0.729 | worst-half mean 0.595
