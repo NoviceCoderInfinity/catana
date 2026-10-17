@@ -186,3 +186,19 @@ threat (99-100%); F-dev (dev cards/army) is the hardest, 63-69%, the weakest mat
 E14 adopted as the new best: the first head-to-head result whose interval clears 50%. Pooled with
 the test-board head to head (0.500 over 400): 735/1400 = 0.525. The concentration penalty (robber
 risk of depending on one hex, from the strategy research) is the second research item that helped.
+
+## Clock compliance in the official harness, and E17
+
+Official `catan_kit` harness (`evaluate.run`) with every CPU limit halved (base 150 ms, +6.25 ms
+per decision, max 750 ms) = a core twice as slow as this laptop. The official clock also charges
+unpickling the observation, which our arena does not.
+
+| Agent | Games | vs F | Games over budget | Worst game CPU | Errors |
+|---|---|---|---|---|---|
+| E14 (reserve 60 ms, panic 25 ms) | 200 | 0.630 | **1** (20 random moves at the end of one long game) | 750.7 ms | 0 / 9635 |
+| **E17 (reserve 150 ms, panic 100 ms)** | **400** | **0.633** | **0** | 737.1 ms | 0 / 19210 |
+
+E17 arena check: vs F 0.618 [0.587-0.648] (1000), vs E14 0.497 (400): same strength.
+E17 = submission candidate (`submissions/sub5_e17.zip`). Note for the report: the agent's search is
+CPU-time budgeted, so individual games are not bit-for-bit reproducible across machines or load;
+boards, dice and sampled hidden cards are.

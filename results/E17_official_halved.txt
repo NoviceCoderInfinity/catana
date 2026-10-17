@@ -1,0 +1,11 @@
+limits: base 150 ms, +6.25 ms/decision, max 750 ms
+A = /Users/anupam/Code/catana/submissions/sub5_e17/agent.py
+B = examples/f_agent.py
+A win rate          0.6325 +-0.0472   (253/400)
+A mean CPU / game      274.0 ms   (limit 150 ms + 6.25 ms per decision, at most 750 ms)
+A worst CPU / game     737.1 ms
+A games over budget        0      (random moves played after the limit: 0)
+A errors                   0      illegal index or exception, of 19210 decisions
+A timeouts/crashes    0 / 0     (a silent agent is killed after 3 s)
+A load time             0.01 s    (limit 60 s)
+wall clock             228.4 s

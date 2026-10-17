@@ -1,0 +1,2 @@
+agents/e17/agent.py vs agents/f_copy/agent.py: 0.618 [0.587-0.648] (618/1000, no-winner 0) | A cpu mean 437 ms worst 1303 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 75 | 127s
+agents/e17/agent.py vs agents/e14/agent.py: 0.497 [0.449-0.546] (199/400, no-winner 0) | A cpu mean 476 ms worst 1269 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 88 | 83s

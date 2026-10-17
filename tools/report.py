@@ -28,9 +28,10 @@ EXPERIMENTS = [
     ("e11", "E7 + E8", "neutral: = E7"),
     ("e12", "committee of 5 evaluations, Borda vote", "rejected: worse, over clock"),
     ("e13", "E7 + opening search with the full evaluation", "rejected: worse"),
-    ("e14", "E7 + hex concentration penalty", "adopted: current best"),
+    ("e14", "E7 + hex concentration penalty", "adopted: superseded by E17 (same play, safer clock)"),
     ("e15", "E7 + scarcity premium", "rejected: worse"),
     ("e16", "E7 + E14 + E6 + E8 combined", "neutral: not adopted"),
+    ("e17", "E14 with a wider clock margin (150 ms reserve, rule moves below 100 ms)", "adopted: submission candidate"),
 ]
 OPPONENTS = [("F", "F"), ("contender", "contender"), ("noisyF", "noisy F"), ("AB", "alpha-beta"),
              ("VPgreedy", "VP-greedy"), ("F-road", "F-road"), ("F-dev", "F-dev"), ("random", "random"),
