@@ -1,16 +1,16 @@
-# HPC confirmation-run environment  (generated 2026-10-17 08:34:31Z)
+# HPC confirmation-run environment  (generated 2026-10-17 08:37:44Z)
 
 ## (1) catanatron engine provenance (must show commit d3f4ad05...)
 {"url":"https://github.com/bcollazo/catanatron.git","vcs_info":{"vcs":"git","commit_id":"d3f4ad05bb78d8b2309631d6d3cfa8fcb6fda816","requested_revision":"d3f4ad05bb78d8b2309631d6d3cfa8fcb6fda816"}}
 
 ## (2) catana HEAD
-8b47ae3b2ad17bd821c0977622055103b01046c2
+512a7a3af5362c3f71312955548339349e77f381
 
 ## (3) uptime at push time
- 14:04:31 up 5 days,  1:35,  8 users,  load average: 13.16, 24.82, 49.13
+ 14:07:44 up 5 days,  1:38,  8 users,  load average: 13.82, 20.85, 43.02
 
 ## (4) exact command lines + wall-clock time
 run1 [DONE, 147s]: nice -n 10 $PY tools/arena.py --a agents/e18/agent.py --b agents/s2/agent.py --games 2000 --seed0 700000 --workers 12 --cpu-scale 1 --no-clock-b --tag hpc-e18-vs-s2 >> results/hpc_e18.txt
-run2 [pending]:    nice -n 10 $PY tools/arena.py --a agents/e18/agent.py --b agents/f_copy/agent.py --games 2000 --seed0 700000 --workers 12 --cpu-scale 1 --tag hpc-e18-vs-F >> results/hpc_e18.txt
+run2 [DONE, 114s]: nice -n 10 $PY tools/arena.py --a agents/e18/agent.py --b agents/f_copy/agent.py --games 2000 --seed0 700000 --workers 12 --cpu-scale 1 --tag hpc-e18-vs-F >> results/hpc_e18.txt
 run3 [pending]:    nice -n 10 $PY tools/arena.py --a agents/s2/agent.py --b agents/f_copy/agent.py --games 2000 --seed0 700000 --workers 12 --cpu-scale 1 --tag hpc-s2-vs-F >> results/hpc_e18.txt
   ($PY = /home/medal/anupam.rawat/catan-hpc/catan-hackathon-agent/.venv/bin/python)
