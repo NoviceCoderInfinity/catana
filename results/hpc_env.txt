@@ -1,17 +1,16 @@
-# HPC robustness sweep (s2 block, COMPLETE 9/9) env  (generated 2026-10-17 09:46:36Z)
+# HPC robustness sweep (E20 block, COMPLETE 9/9) env  (generated 2026-10-17 10:00:21Z)
 
 ## (1) catanatron engine provenance (commit d3f4ad05...)
 {"url":"https://github.com/bcollazo/catanatron.git","vcs_info":{"vcs":"git","commit_id":"d3f4ad05bb78d8b2309631d6d3cfa8fcb6fda816","requested_revision":"d3f4ad05bb78d8b2309631d6d3cfa8fcb6fda816"}}
 
 ## (2) catana HEAD
-8db32bc15dea2b19943bdd92b0d05b61acc51906
+ede929ee9b84e26efe68c0e25eddf853779c16f5
 
 ## (3) uptime at push time
- 15:16:36 up 5 days,  2:47,  6 users,  load average: 17.36, 37.41, 54.61
+ 15:30:21 up 5 days,  3:01,  7 users,  load average: 8.76, 13.57, 29.74
 
-## (4) commands + status
-s2 sweep run in two parts (same seed0 710000, so identical to a single 9-opponent run):
-  part1 [6/9, stopped for e20 priority]: $PY tools/arena.py --a agents/s2/agent.py --b f_contender f_noisy alphabeta vp_greedy f_road f_dev ... --tag hpc-robust-s2
-  part2 [3/9, e3 e7 e14]:                $PY tools/arena.py --a agents/s2/agent.py --b agents/e3 agents/e7 agents/e14 ... --tag hpc-robust-s2-rest
-s2 FULL-9: pool mean 0.720 | worst-half mean 0.585   (e18 full-9 for comparison: 0.729 | 0.595)
-per-opponent s2: f_contender 0.678, f_noisy 0.752, alphabeta 0.649, vp_greedy 1.000, f_road 0.994, f_dev 0.719, e3 0.583, e7 0.566, e14 0.540 (over-clock 0, errors 0 throughout)
+## (4) command + aggregate
+nice -n 10 $PY tools/arena.py --a agents/e20/agent.py --b <9-opponent pool> --games 1000 --seed0 710000 --workers 12 --cpu-scale 1 --no-clock-b --tag hpc-robust-e20 >> results/hpc_robust_e20.txt
+e20 FULL-9: pool mean 0.731 | worst-half mean 0.600
+three-way (same 9 opponents, seed0 710000): e20 0.731/0.600  >  e18 0.729/0.595  >  s2 0.720/0.585
+per-opponent e20: f_contender 0.683, f_noisy 0.769, alphabeta 0.652, vp_greedy 0.999, f_road 0.994, f_dev 0.732, e3 0.594, e7 0.588, e14 0.564 (over-clock 0, errors 0)
