@@ -112,3 +112,16 @@ predicts outcomes across games but ranks the near-identical successors of one de
 | E11 | 0.608 [0.577-0.638] | 0.623 | 0.705 | 0.573 | 0.520 | 0.512 | 0.516 |
 
 Equal to E7 within noise: the expansion race adds nothing on top of denial. Not adopted (simpler E7 kept).
+
+## E12: committee search (one search, 5 evaluations, Borda vote over moves)
+
+Members: E7, plain F, E6 resource bias, E8 expansion race, contender weights.
+
+| Agent | vs F (1000) | vs contender | vs noisy F | vs alpha-beta | vs E3 | vs E7 | worst-half | over clock |
+|---|---|---|---|---|---|---|---|---|
+| E12 | 0.564 [0.533-0.594] | 0.593 | 0.657 | 0.570 | 0.455 | 0.463 | 0.459 | 6 games |
+
+Rejected. Scoring each position 5 times cut search effort (~23% fewer positions) and the vote
+dilutes the best member (E7) with weaker ones; it also broke the clock in 6 of 3000 games (a
+5x-costlier level-1 sweep can overrun the reserve). Ensembling evaluations that are each weaker
+than the best does not help here.

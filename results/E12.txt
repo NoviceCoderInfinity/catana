@@ -1,0 +1,7 @@
+agents/e12/agent.py vs agents/f_copy/agent.py: 0.564 [0.533-0.594] (564/1000, no-winner 0) | A cpu mean 740 ms worst 1528 ms, over-clock 3, errors 0 | x2 | B over-clock 0 | turns 76 | 102s
+agents/e12/agent.py vs pool/f_contender.py: 0.593 [0.544-0.640] (237/400, no-winner 0) | A cpu mean 754 ms worst 1460 ms, over-clock 1, errors 0 | x2 | B over-clock 0 | turns 75 | 30s
+agents/e12/agent.py vs pool/f_noisy.py: 0.657 [0.610-0.702] (263/400, no-winner 0) | A cpu mean 786 ms worst 1465 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 80 | 31s
+agents/e12/agent.py vs pool/alphabeta.py: 0.570 [0.521-0.618] (228/400, no-winner 0) | A cpu mean 757 ms worst 1457 ms, over-clock 1, errors 0 | x2 | B over-clock 0 | turns 77 | 83s
+agents/e12/agent.py vs agents/e3/agent.py: 0.455 [0.407-0.504] (182/400, no-winner 0) | A cpu mean 777 ms worst 1488 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 86 | 37s
+agents/e12/agent.py vs agents/e7/agent.py: 0.463 [0.414-0.511] (185/400, no-winner 0) | A cpu mean 789 ms worst 1512 ms, over-clock 1, errors 0 | x2 | B over-clock 0 | turns 87 | 41s
+pool mean 0.547 | worst-half mean 0.459
