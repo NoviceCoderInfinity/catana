@@ -342,3 +342,14 @@ E3 0.594, E7 0.588, E14 0.564; 0 over clock, 0 errors.
 | **E20** | **0.731** | **0.600** |
 | E18 | 0.729 | 0.595 |
 | s2 | 0.720 | 0.585 |
+
+## E20 vs F on the HPC's fresh boards (700000+, 2000 games, clock x1)
+
+| Agent | vs F, same 2000 boards |
+|---|---|
+| **E20** | **0.672 [0.652-0.693]** |
+| s2 | 0.648 [0.627-0.669] |
+| E18 | 0.647 [0.626-0.668] |
+
+0 over clock, 0 errors. E20 is the best of the three against F, head to head (0.525 vs s2 over 4000)
+and on the pool (0.731 / 0.600).
