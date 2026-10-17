@@ -67,3 +67,21 @@ E6 rejected (no change; sources disagreed on the ranking anyway: wheat/ore first
 E7 adopted provisionally: better than E3 in 5 of 5 matchups (each within its interval; a sign test
 over 5 matchups gives p ~ 0.03). Denial captures the 2-player advice to rob the opponent's only
 source of a resource and to block its expansion into a missing resource.
+
+## Learned value function (stage 2)
+
+Data: 5000 games on tuning boards (E3 vs F, E3 vs contender, E3 vs E3, F vs F, E3 vs noisy F),
+532,834 positions, 64 observable features (core/features.py), label = mover won.
+Validation on 500 held-out games: logistic regression logloss 0.471 / acc 0.756 / AUC 0.847;
+MLP (64 hidden) logloss 0.468 / acc 0.765 / AUC 0.857 (exported as core/value_v1.npz).
+Largest standardised linear weights: Longest Road lead +0.61, opponent's dev cards in hand -0.50
+(the hidden-VP threat), VP difference +0.47, my cities +0.46, opponent cities -0.39, army lead +0.30.
+
+| Agent | vs F | Notes |
+|---|---|---|
+| E9: whole-turn search scored by the learned value alone | 0.075 (3/40) | rejected at smoke test |
+
+E9 failure: the model predicts outcomes well (AUC 0.86) but ranks moves badly. It learned
+correlations in positions from decent play, not the effect of actions (e.g. "buildable nodes" has
+a negative weight, so it avoids the roads that create them), and the search visits positions
+unlike its data. Next: keep F's tiered evaluation and add the learned logit as a low tier (E10).

@@ -49,7 +49,8 @@ RES_BIAS = {"WHEAT": 1.25, "ORE": 1.2, "WOOD": 0.9, "BRICK": 0.9, "SHEEP": 0.75}
 
 class Config:
     def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None, opening=False,
-                 value_model=None):
+                 value_model=None, hybrid_scale=None):
+        self.hybrid_scale = hybrid_scale  # if set: value = F+ext + hybrid_scale * learned logit
         self.value_model = value_model  # path to a learned P(win) model (tools/train_value.py); None = F + ext
         self.extensions = extensions
         self.opening = opening  # plan the two initial settlements as a pair (core/opening.py)
@@ -154,7 +155,13 @@ class Brain:
     def __init__(self):
         self.cfg = self.CONFIG
         self.rng = random.Random(0)
-        self.value = LearnedValue(self.cfg.value_model) if self.cfg.value_model else Evaluator(self.cfg)
+        if self.cfg.value_model and self.cfg.hybrid_scale:
+            base, learned, k = Evaluator(self.cfg), LearnedValue(self.cfg.value_model), self.cfg.hybrid_scale
+            self.value = lambda game, me: base(game, me) + k * learned(game, me)
+        elif self.cfg.value_model:
+            self.value = LearnedValue(self.cfg.value_model)
+        else:
+            self.value = Evaluator(self.cfg)
         self.f_value = base_fn(DEFAULT_WEIGHTS)
         self.stats = dict(decisions=0, fallbacks=0, panic=0, nodes=0)
 
@@ -306,7 +313,8 @@ class Brain:
             g = game.copy()
             g.execute(Action(action.color, t, (coord, None) + tuple(action.value[2:])), validate_action=False)
             bonus = (self.cfg.ext_weights["steal"]
-                     if (victim is not None and self.cfg.extensions and not self.cfg.value_model) else 0.0)
+                     if (victim is not None and self.cfg.extensions
+                         and (not self.cfg.value_model or self.cfg.hybrid_scale)) else 0.0)
             return self.value(g, me) + bonus, g
         g = game.copy()
         g.execute(action, validate_action=False)

@@ -1,3 +1,5 @@
 agents/e3/agent.py vs agents/f_copy/agent.py: 1000 games, 106447 positions, win frac 0.554 (186s)
 agents/e3/agent.py vs pool/f_contender.py: 1000 games, 108635 positions, win frac 0.556 (364s)
 agents/e3/agent.py vs agents/e3/agent.py: 1000 games, 101491 positions, win frac 0.579 (614s)
+agents/f_copy/agent.py vs agents/f_copy/agent.py: 1000 games, 112943 positions, win frac 0.545 (703s)
+agents/e3/agent.py vs pool/f_noisy.py: 1000 games, 103318 positions, win frac 0.555 (883s)

@@ -1,0 +1,3 @@
+agents/e8/agent.py vs agents/f_copy/agent.py: 0.590 [0.559-0.620] (590/1000, no-winner 0) | A cpu mean 477 ms worst 1383 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 76 | 140s
+agents/e8/agent.py vs pool/f_contender.py: 0.610 [0.561-0.657] (244/400, no-winner 0) | A cpu mean 480 ms worst 1155 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 75 | 45s
+agents/e8/agent.py vs pool/f_noisy.py: 0.690 [0.643-0.733] (276/400, no-winner 0) | A cpu mean 502 ms worst 1232 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 77 | 39s

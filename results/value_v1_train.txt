@@ -1,0 +1,5 @@
+532834 positions, 5000 games, 53256 val positions, base rate 0.557
+linear val logloss 0.4709  acc 0.756  auc 0.8473
+mlp    val logloss 0.4676  acc 0.765  auc 0.8570
+linear top weights (standardised): lr_lead +0.61, opp_dev_hand -0.50, vp_diff +0.47, my_city +0.46, opp_city -0.39, my_road -0.33, army_lead +0.30, opp_road +0.30, my_vp +0.26, my_to_win -0.26, my_buildable -0.25, opp_knights -0.23, my_lr +0.22, my_reach0 +0.21, opp_to_win +0.21
+exported mlp -> core/value_v1.npz
