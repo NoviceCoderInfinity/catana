@@ -38,7 +38,11 @@ EXT_WEIGHTS = dict(
     port3=1e7,             # 3:1 port * my total production
     discard_risk=-2e6,     # * cards I would lose on a 7 (floor(n/2) if n > 7), * P(7) ~ 1/6
     steal=2e6,             # bonus for a robber move that steals
+    # added after the strategy research; 0 = off, so earlier agents are unchanged
+    res_bias=0.0,          # * sum_r my_prod[r] * (RES_BIAS[r] - 1): wheat/ore > wood/brick > sheep
+    opp_missing=0.0,       # per resource the opponent has no production of (denial / robber scarcity)
 )
+RES_BIAS = {"WHEAT": 1.25, "ORE": 1.2, "WOOD": 0.9, "BRICK": 0.9, "SHEEP": 0.75}
 
 
 class Config:
@@ -97,6 +101,11 @@ class Evaluator:
         total = sum(prod.values())
         for port in st.board.get_player_port_resources(me):
             v += w["port3"] * total if port is None else w["port2"] * prod[port]
+        if w["res_bias"]:
+            v += w["res_bias"] * sum(p * (RES_BIAS[r] - 1) for r, p in prod.items())
+        if w["opp_missing"]:
+            oprod = _production(st, opp)
+            v += w["opp_missing"] * sum(1 for p in oprod.values() if p == 0)
         n = player_num_resource_cards(st, me)
         if n > st.discard_limit:
             v += w["discard_risk"] * (n // 2) / 6
