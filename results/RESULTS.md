@@ -125,3 +125,15 @@ Rejected. Scoring each position 5 times cut search effort (~23% fewer positions)
 dilutes the best member (E7) with weaker ones; it also broke the clock in 6 of 3000 games (a
 5x-costlier level-1 sweep can overrun the reserve). Ensembling evaluations that are each weaker
 than the best does not help here.
+
+## E7 final checks: holdout boards (from 500000) and clock stress
+
+| Agent | Boards | Games | vs F | CPU mean / worst | Over clock |
+|---|---|---|---|---|---|
+| E7 | holdout | 1000 | **0.589 [0.558-0.619]** | 459 / 1435 ms (x2) | 0 |
+| E3 | holdout | 1000 | 0.556 [0.525-0.587] | 454 / 1452 ms (x2) | 0 |
+| E7 | test, clock x3 | 400 | 0.637 [0.589-0.683] | 604 / 1498 ms (x3) | 0 |
+
+E7's lead over E3 holds on unseen boards (+3.3 pts holdout, +2.4 test). E7 confirmed as the
+reference. The budget spends close to the 1.5 s ceiling in long games by design (worst 1498 ms at
+x3); a wider reserve is planned before the final submission.
