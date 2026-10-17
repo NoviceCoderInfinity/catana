@@ -289,3 +289,13 @@ Data: 10,000 games where E18's search proposed moves (5% random, 50% own pick, e
 | E19 vs F | 1000 | 0.658 [0.628-0.687] (E18: 0.658 on the same boards) |
 
 No measurable gain: round 3 stopped (HPC generation cancelled).
+
+## E18_b2: more search compute (budget cap 150 ms, frac 0.5, reserve 0.2 s instead of 80 ms, 0.35, 0.25 s)
+
+| Match | Games | E18_b2 |
+|---|---|---|
+| vs s2 | 1000 | 0.510 [0.479-0.541] |
+| vs F | 1000 | 0.678 [0.648-0.706] (E18 0.658 on the same boards) |
+
+Not adopted: within noise of E18 and s2, ~20% more CPU. More search time does not buy measurable
+strength (as with E3 at a x3 clock this morning).
