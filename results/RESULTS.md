@@ -299,3 +299,18 @@ No measurable gain: round 3 stopped (HPC generation cancelled).
 
 Not adopted: within noise of E18 and s2, ~20% more CPU. More search time does not buy measurable
 strength (as with E3 at a x3 clock this morning).
+
+## E20: ensemble of 5 re-ranker networks (s2's network + 4 bootstrap members on round 1 + round 3 data)
+
+| Match | Boards | Games | E20 win rate [95%] |
+|---|---|---|---|
+| vs s2 | test 990000+ (laptop, x2) | 1000 | 0.530 [0.499-0.561] |
+| vs s2 | holdout 500000+ (laptop, x2) | 1000 | 0.517 [0.486-0.548] |
+| vs s2 | fresh 720000+ (HPC, x1) | 2000 | 0.526 [0.504-0.548] |
+| **vs s2, combined** | | **4000** | **0.525 [0.509-0.540]** |
+| vs F | test (laptop, x2) | 1000 | 0.659 [0.629-0.688] |
+| vs F | official harness, half limits | 400 | 0.673; 0 over budget; worst 523 ms of 750; 0 errors / 20314 |
+
+E20 adopted: the first agent to beat s2 beyond noise (ahead on all three board sets). Averaging
+several networks steadies the tie-breaker; a single retrained network (E19) did not help.
+Packaged as submissions/sub7_e20.zip (171 KB).
