@@ -238,3 +238,13 @@ feature adds little once the re-ranker decides close calls.
 
 Flat within noise: the s2/E18 family plateaus at ~66-67% vs F. Further gains need a better network
 (e.g. retrained on positions E18 itself reaches), not a different gate.
+
+## E18 compliance (official harness, half limits) and HPC confirmation
+
+| Check | Games | Result |
+|---|---|---|
+| E18, official harness, CPU limits halved | 400 | 0.663 vs F; **0 over budget**; worst game 519.5 ms of 750; 0 errors / 19864 decisions |
+| HPC run 1: E18 vs s2, fresh boards 700000+, clock x1 (HPC F speed = scoring machine) | 2000 | **0.504 [0.483-0.526]**; 0 over clock |
+
+HPC environment verified from results/hpc_env.txt on the hpc-results branch: catanatron at the
+pinned commit d3f4ad05, catana 8b47ae3, commands as specified. E18 and s2 are confirmed equal.
