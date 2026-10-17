@@ -68,7 +68,7 @@ carry 95% Wilson intervals; 1000 games give about ±3 points. One change at a ti
 | E17 | E14 + wider clock margin | 0.618 | 0.497 vs E14 | adopted (clock) |
 | s2 | E7 + learned tie-breaker | 0.666 (holdout) | 0.575 vs E17 | submitted |
 | E18 | E14 + learned tie-breaker | 0.674 (holdout) | 0.504 vs s2 (2000) | = s2 |
-| E20 | E18 + ensemble of 5 tie-breaker networks | 0.659 | **0.525 vs s2** (4000) | adopted |
+| E20 | E18 + ensemble of 5 tie-breaker networks | 0.672 (2000) | **0.525 vs s2** (4000) | adopted |
 
 **What failed, and why.** Each of these was measured on 1000 games against F plus the pool:
 
@@ -99,8 +99,8 @@ evaluation values what those sequences are for.
 
 ## 4. Robustness and compliance
 
-- **Fresh boards, second machine**: E18 0.647 and s2 0.648 vs F over 2000 games each; E18 vs s2
-  0.504 over 2000.
+- **Fresh boards, second machine**: against F on the same 2000 boards, E20 0.672 [0.652, 0.693],
+  s2 0.648, E18 0.647; E18 vs s2 0.504 over 2000.
 - **Opponent pool** (E18, 1000 games each, fresh boards): VP-greedy 1.00, road-heavy F 0.99,
   noisy F 0.77, dev-heavy F 0.72, contender-weight F 0.69, same-turn alpha-beta 0.66, and our own
   earlier search agents 0.55 to 0.59. Worst-half mean 0.595 (E20: 0.600, s2: 0.585; pool means
