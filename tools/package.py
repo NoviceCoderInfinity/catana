@@ -37,15 +37,20 @@ def main():
 
     cmd = [sys.executable, "-m", "catan_kit.evaluate", "--a", os.path.join(out, "agent.py"),
            "--b", os.path.join(KIT, "examples", "f_agent.py"), "--games", str(args.games)]
-    r = subprocess.run(cmd, cwd=KIT, capture_output=True, text=True)
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    r = subprocess.run(cmd, cwd=KIT, capture_output=True, text=True, env=env)
+    shutil.rmtree(os.path.join(out, "__pycache__"), ignore_errors=True)
     print(r.stdout[-1500:], r.stderr[-1500:])
     assert r.returncode == 0, "official harness failed"
     assert " errors                   0" in r.stdout or "A errors                   0" in r.stdout, "agent errors"
 
     zpath = out + ".zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for d, _, fs in os.walk(out):
+        for d, dirs, fs in os.walk(out):
+            dirs[:] = [x for x in dirs if x != "__pycache__"]
             for f in fs:
+                if f.endswith(BANNED):
+                    continue
                 p = os.path.join(d, f)
                 z.write(p, os.path.relpath(p, out))
     size = os.path.getsize(zpath)
