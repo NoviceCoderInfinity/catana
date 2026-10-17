@@ -260,3 +260,20 @@ pinned commit d3f4ad05, catana 8b47ae3, commands as specified. E18 and s2 are co
 Verified from hpc_env.txt (hpc-results branch, commit 9431271): engine at d3f4ad05, catana 8b47ae3,
 exact commands and wall times recorded. On boards nobody tuned on, E18 and s2 are identical (~65% vs
 F), consistent with the laptop (E18 0.658 test / 0.674 holdout; s2 0.666 holdout).
+
+## HPC robustness sweep: E18 vs the whole pool (fresh boards 710000+, 1000 games each, clock x1)
+
+| Opponent | E18 win rate |
+|---|---|
+| VP-greedy | 1.000 |
+| F-road | 0.994 |
+| noisy F | 0.774 |
+| F-dev | 0.723 |
+| F-contender | 0.694 |
+| alpha-beta | 0.663 |
+| E3 | 0.592 |
+| E7 | 0.574 |
+| E14 | 0.549 |
+
+Pool mean 0.729, worst-half mean 0.595 (the robustness measure); 0 over clock, 0 errors.
+The weakest matchups are our own earlier search agents, not F-style bots. (s2 block skipped for time.)
