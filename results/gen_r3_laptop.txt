@@ -1,0 +1,1 @@
+10000 games, 428183 positions x 130 features, 480.9 s wall, 10 workers, win frac 0.565
