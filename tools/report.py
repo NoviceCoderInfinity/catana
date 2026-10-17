@@ -20,7 +20,7 @@ EXPERIMENTS = [
     ("e4", "E3 with own VP cards at production scale", "rejected: no difference"),
     ("e5", "E3 + hand-written opening planner", "rejected: worse"),
     ("e6", "E3 + resource weights (wheat/ore up, sheep down)", "rejected: no gain"),
-    ("e7", "E3 + opponent denial (bonus per resource it cannot produce)", "adopted: current best"),
+    ("e7", "E3 + opponent denial (bonus per resource it cannot produce)", "adopted: superseded by E14"),
     ("e8", "E3 + expansion race", "neutral"),
     ("e10_3e6", "E7 + learned value as tie-breaker (x3e6)", "rejected: worse"),
     ("e10_1e7", "E7 + learned value as tie-breaker (x1e7)", "rejected: worse"),
@@ -28,7 +28,7 @@ EXPERIMENTS = [
     ("e11", "E7 + E8", "neutral: = E7"),
     ("e12", "committee of 5 evaluations, Borda vote", "rejected: worse, over clock"),
     ("e13", "E7 + opening search with the full evaluation", "rejected: worse"),
-    ("e14", "E7 + hex concentration penalty", "neutral: candidate"),
+    ("e14", "E7 + hex concentration penalty", "adopted: current best"),
     ("e15", "E7 + scarcity premium", "rejected: worse"),
     ("e16", "E7 + E14 + E6 + E8 combined", "neutral: not adopted"),
 ]

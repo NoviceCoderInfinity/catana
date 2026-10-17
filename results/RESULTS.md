@@ -175,3 +175,14 @@ E14 neutral/slightly positive (ties E7): kept as a candidate for combination. E1
 Neutral: slightly ahead head to head (51.7% vs E7, 52.5% vs E14) and best vs F-dev, but lower vs F;
 nothing beyond its interval. Not adopted. New style-diverse bots: VP-greedy and F-road are no
 threat (99-100%); F-dev (dev cards/army) is the hardest, 63-69%, the weakest matchup in the pool.
+
+## E14 holdout checks (boards from 500000, never used for decisions)
+
+| Agent | vs | Games | Win rate [95%] |
+|---|---|---|---|
+| E14 | F | 1000 | 0.598 [0.567-0.628] (E7 on the same boards: 0.589) |
+| **E14** | **E7** | **1000** | **0.535 [0.504-0.566]** |
+
+E14 adopted as the new best: the first head-to-head result whose interval clears 50%. Pooled with
+the test-board head to head (0.500 over 400): 735/1400 = 0.525. The concentration penalty (robber
+risk of depending on one hex, from the strategy research) is the second research item that helped.

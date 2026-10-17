@@ -495,7 +495,7 @@
   {
    "key": "e7",
    "what": "E3 + opponent denial (bonus per resource it cannot produce)",
-   "decision": "adopted: current best",
+   "decision": "adopted: superseded by E14",
    "cells": {
     "F": {
      "win": 0.608,
@@ -949,7 +949,7 @@
   {
    "key": "e14",
    "what": "E7 + hex concentration penalty",
-   "decision": "neutral: candidate",
+   "decision": "adopted: current best",
    "cells": {
     "F": {
      "win": 0.616,
@@ -1377,7 +1377,33 @@
    "scale": 2.0,
    "seed0": 990000,
    "tag": "newpool-e14"
+  },
+  {
+   "agent": "e14",
+   "opp": "F",
+   "win": 0.598,
+   "lo": 0.5672916198330558,
+   "hi": 0.6279583080440116,
+   "n": 1000,
+   "over": 0,
+   "cpu": 475,
+   "scale": 2.0,
+   "seed0": 500000,
+   "tag": "e14-holdout"
+  },
+  {
+   "agent": "e14",
+   "opp": "e7",
+   "win": 0.535,
+   "lo": 0.5040106759373376,
+   "hi": 0.565721441161615,
+   "n": 1000,
+   "over": 0,
+   "cpu": 476,
+   "scale": 2.0,
+   "seed0": 500000,
+   "tag": "e14-vs-e7-holdout"
   }
  ],
- "total_games": 48800
+ "total_games": 50800
 }
