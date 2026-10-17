@@ -31,11 +31,16 @@ EXPERIMENTS = [
     ("e14", "E7 + hex concentration penalty", "adopted: superseded by E17 (same play, safer clock)"),
     ("e15", "E7 + scarcity premium", "rejected: worse"),
     ("e16", "E7 + E14 + E6 + E8 combined", "neutral: not adopted"),
-    ("e17", "E14 with a wider clock margin (150 ms reserve, rule moves below 100 ms)", "adopted: submission candidate"),
+    ("e17", "E14 with a wider clock margin (150 ms reserve, rule moves below 100 ms)", "adopted: clock fix"),
+    ("s2", "team's other session: E7 + network re-ranks close calls (submitted)", "submitted: 0.672 F / 0.516 O"),
+    ("e18", "s2's re-ranker on E14 (our core)", "= s2"),
+    ("e18_g1.5e7", "E18 with re-rank gate 1.5e7", "= s2"),
+    ("e18_g6e7", "E18 with re-rank gate 6e7", "= s2"),
+    ("e19", "E18 with a network retrained on E18's own games", "stopped: no gain"),
 ]
 OPPONENTS = [("F", "F"), ("contender", "contender"), ("noisyF", "noisy F"), ("AB", "alpha-beta"),
              ("VPgreedy", "VP-greedy"), ("F-road", "F-road"), ("F-dev", "F-dev"), ("random", "random"),
-             ("e3", "E3"), ("e7", "E7"), ("e14", "E14")]
+             ("e3", "E3"), ("e7", "E7"), ("e14", "E14"), ("s2", "s2")]
 SHORT_NAME = {o: n for o, n in [("F", "F"), ("contender", "contender"), ("noisyF", "noisy F"), ("AB", "alpha-beta"),
               ("VPgreedy", "VP-greedy"), ("F-road", "F-road"), ("F-dev", "F-dev"), ("random", "random"),
               ("e3", "E3"), ("e7", "E7"), ("e14", "E14")]}

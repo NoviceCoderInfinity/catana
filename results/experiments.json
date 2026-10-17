@@ -43,6 +43,10 @@
   [
    "e14",
    "E14"
+  ],
+  [
+   "s2",
+   "s2"
   ]
  ],
  "table": [
@@ -111,7 +115,8 @@
     },
     "e3": null,
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -169,7 +174,8 @@
     "random": null,
     "e3": null,
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -227,7 +233,8 @@
     "random": null,
     "e3": null,
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -285,7 +292,8 @@
     "random": null,
     "e3": null,
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -353,7 +361,8 @@
      "tag": "e4"
     },
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -421,7 +430,8 @@
      "tag": "e5"
     },
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -489,7 +499,8 @@
      "tag": "e6"
     },
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -557,7 +568,8 @@
      "tag": "e7"
     },
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -625,7 +637,8 @@
      "tag": "e8"
     },
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -653,7 +666,8 @@
     "random": null,
     "e3": null,
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -681,7 +695,8 @@
     "random": null,
     "e3": null,
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -709,7 +724,8 @@
     "random": null,
     "e3": null,
     "e7": null,
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -787,7 +803,8 @@
      "seed0": 990000,
      "tag": "e11"
     },
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -865,7 +882,8 @@
      "seed0": 990000,
      "tag": "e12"
     },
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -943,7 +961,8 @@
      "seed0": 990000,
      "tag": "e13"
     },
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -1021,7 +1040,8 @@
      "seed0": 990000,
      "tag": "e14"
     },
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -1099,7 +1119,8 @@
      "seed0": 990000,
      "tag": "e15"
     },
-    "e14": null
+    "e14": null,
+    "s2": null
    }
   },
   {
@@ -1217,13 +1238,14 @@
      "scale": 2.0,
      "seed0": 990000,
      "tag": "e16"
-    }
+    },
+    "s2": null
    }
   },
   {
    "key": "e17",
    "what": "E14 with a wider clock margin (150 ms reserve, rule moves below 100 ms)",
-   "decision": "adopted: submission candidate",
+   "decision": "adopted: clock fix",
    "cells": {
     "F": {
      "win": 0.618,
@@ -1255,6 +1277,143 @@
      "scale": 2.0,
      "seed0": 990000,
      "tag": "e17"
+    },
+    "s2": null
+   }
+  },
+  {
+   "key": "e18",
+   "what": "s2's re-ranker on E14 (our core)",
+   "decision": "= s2",
+   "cells": {
+    "F": {
+     "win": 0.658,
+     "lo": 0.6280430834689386,
+     "hi": 0.6867476165777622,
+     "n": 1000,
+     "over": 0,
+     "cpu": 328,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e18"
+    },
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null,
+    "s2": {
+     "win": 0.515,
+     "lo": 0.48402549947806195,
+     "hi": 0.5458596935643463,
+     "n": 1000,
+     "over": 0,
+     "cpu": 350,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e18-vs-s2"
+    }
+   }
+  },
+  {
+   "key": "e18_g1.5e7",
+   "what": "E18 with re-rank gate 1.5e7",
+   "decision": "= s2",
+   "cells": {
+    "F": null,
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null,
+    "s2": {
+     "win": 0.525,
+     "lo": 0.49035821040477107,
+     "hi": 0.5594028370453734,
+     "n": 800,
+     "over": 0,
+     "cpu": 360,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e18-gap1.5e7"
+    }
+   }
+  },
+  {
+   "key": "e18_g6e7",
+   "what": "E18 with re-rank gate 6e7",
+   "decision": "= s2",
+   "cells": {
+    "F": null,
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null,
+    "s2": {
+     "win": 0.51625,
+     "lo": 0.48162517248911746,
+     "hi": 0.5507195083534763,
+     "n": 800,
+     "over": 0,
+     "cpu": 356,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e18-gap6e7"
+    }
+   }
+  },
+  {
+   "key": "e19",
+   "what": "E18 with a network retrained on E18's own games",
+   "decision": "stopped: no gain",
+   "cells": {
+    "F": {
+     "win": 0.658,
+     "lo": 0.6280430834689386,
+     "hi": 0.6867476165777622,
+     "n": 1000,
+     "over": 0,
+     "cpu": 328,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e19"
+    },
+    "contender": null,
+    "noisyF": null,
+    "AB": null,
+    "VPgreedy": null,
+    "F-road": null,
+    "F-dev": null,
+    "random": null,
+    "e3": null,
+    "e7": null,
+    "e14": null,
+    "s2": {
+     "win": 0.521,
+     "lo": 0.4900158579684162,
+     "hi": 0.5518234122909556,
+     "n": 1000,
+     "over": 0,
+     "cpu": 332,
+     "scale": 2.0,
+     "seed0": 990000,
+     "tag": "e19-vs-s2"
     }
    }
   }
@@ -1441,7 +1600,46 @@
    "scale": 2.0,
    "seed0": 500000,
    "tag": "e14-vs-e7-holdout"
+  },
+  {
+   "agent": "zip e7_nn",
+   "opp": "e17",
+   "win": 0.575,
+   "lo": 0.5260666333045342,
+   "hi": 0.6225064706055136,
+   "n": 400,
+   "over": 0,
+   "cpu": 378,
+   "scale": 2.0,
+   "seed0": 990000,
+   "tag": "s2-vs-e17"
+  },
+  {
+   "agent": "zip e7_nn",
+   "opp": "F",
+   "win": 0.666,
+   "lo": 0.636181277346189,
+   "hi": 0.6945481923231294,
+   "n": 1000,
+   "over": 0,
+   "cpu": 334,
+   "scale": 2.0,
+   "seed0": 500000,
+   "tag": "s2-holdout"
+  },
+  {
+   "agent": "e18",
+   "opp": "F",
+   "win": 0.674,
+   "lo": 0.6443288638870206,
+   "hi": 0.7023393754049156,
+   "n": 1000,
+   "over": 0,
+   "cpu": 336,
+   "scale": 2.0,
+   "seed0": 500000,
+   "tag": "e18-holdout"
   }
  ],
- "total_games": 52200
+ "total_games": 60200
 }
