@@ -137,3 +137,12 @@ than the best does not help here.
 E7's lead over E3 holds on unseen boards (+3.3 pts holdout, +2.4 test). E7 confirmed as the
 reference. The budget spends close to the 1.5 s ceiling in long games by design (worst 1498 ms at
 x3); a wider reserve is planned before the final submission.
+
+## E13: opening search (setup played out greedily with the full evaluation for both sides)
+
+| Agent | vs F (1000) | vs contender | vs noisy F | vs alpha-beta | vs E3 | vs E7 | worst-half |
+|---|---|---|---|---|---|---|---|
+| E13 | 0.606 [0.575-0.636] | 0.613 | 0.688 | 0.552 | 0.475 | 0.470 | 0.472 |
+
+Rejected: equal vs F but loses head to head to E3 and E7, and spends ~20% more CPU per game
+(less left for later turns). Second failed opening idea (after E5): E7's 1-ply placement stays.

@@ -43,6 +43,8 @@ EXT_WEIGHTS = dict(
     res_bias=0.0,          # * sum_r my_prod[r] * (RES_BIAS[r] - 1): wheat/ore > wood/brick > sheep
     opp_missing=0.0,       # per resource the opponent has no production of (denial / robber scarcity)
     reach_race=0.0,        # * (my - opp) production reachable with 0-1 more roads (expansion race)
+    concentration=0.0,     # * largest share of my production coming from one hex (robber target)
+    scarcity=0.0,          # * sum_r my_prod[r] * (scarcity[r] - 1); scarce = few pips on this board
 )
 RES_BIAS = {"WHEAT": 1.25, "ORE": 1.2, "WOOD": 0.9, "BRICK": 0.9, "SHEEP": 0.75}
 
@@ -72,6 +74,30 @@ class Config:
                 w = json.load(f)
             self.f_weights.update(w.get("f", {}))
             self.ext_weights.update(w.get("ext", {}))
+
+
+def _tile_production(state, color):
+    """My expected cards per roll from each hex (robber-aware), keyed by hex id."""
+    board = state.board
+    robbed = board.map.land_tiles.get(board.robber_coordinate)
+    per = {}
+    b = state.buildings_by_color[color]
+    for mult, nodes in ((1, b["SETTLEMENT"]), (2, b["CITY"])):
+        for n in nodes:
+            for tile in board.map.adjacent_tiles[n]:
+                if tile.resource is not None and tile is not robbed:
+                    per[tile.id] = per.get(tile.id, 0.0) + mult * (6 - abs(7 - tile.number)) / 36
+    return per
+
+
+def _scarcity(cmap):
+    """Per-resource multiplier: mean board pips per resource / this resource's pips, clipped."""
+    pips = dict.fromkeys(RESOURCES, 0.0)
+    for tile in cmap.land_tiles.values():
+        if tile.resource is not None:
+            pips[tile.resource] += 6 - abs(7 - tile.number)
+    mean = sum(pips.values()) / 5
+    return {r: max(0.8, min(1.5, mean / max(p, 1.0))) for r, p in pips.items()}
 
 
 def _production(state, color):
@@ -119,6 +145,13 @@ class Evaluator:
         if w["opp_missing"]:
             oprod = _production(st, opp)
             v += w["opp_missing"] * sum(1 for p in oprod.values() if p == 0)
+        if w["concentration"]:
+            per = _tile_production(st, me)
+            if per:
+                v += w["concentration"] * max(per.values())
+        if w["scarcity"]:
+            sc = _scarcity(st.board.map)
+            v += w["scarcity"] * sum(p * (sc[r] - 1) for r, p in prod.items())
         if w["reach_race"]:
             rf = reachability_features(game, me, 2)
             race = sum(rf[f"P0_{k}_ROAD_REACHABLE_{r}"] - rf[f"P1_{k}_ROAD_REACHABLE_{r}"]
