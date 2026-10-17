@@ -54,3 +54,16 @@ resource bias + variety + ports) ignores what F's evaluation sees at placement t
 production for expansion, buildable nodes, enemy production). Lesson: the opening matters a lot
 (an 8-point swing head to head), but a hand-written planner is worse than the evaluation-based
 1-ply choice. A better opening should reuse the full evaluation (e.g. pair search scored by it).
+
+## E6, E7: features from the strategy research (one at a time, on top of E3)
+
+| Agent | vs F (1000) | vs contender | vs noisy F | vs alpha-beta | vs E3 | worst-half |
+|---|---|---|---|---|---|---|
+| E3 (reference) | 0.584 | 0.610 | 0.705 | 0.570 | - | - |
+| E6: resource-weighted production (wheat 1.25, ore 1.2, wood/brick 0.9, sheep 0.75) | 0.573 | 0.590 | 0.688 | 0.585 | 0.485 | 0.535 |
+| **E7: +1.1e7 per resource the opponent cannot produce** | **0.608 [0.577-0.638]** | **0.620** | **0.720** | **0.585** | **0.515** | **0.550** |
+
+E6 rejected (no change; sources disagreed on the ranking anyway: wheat/ore first vs brick first).
+E7 adopted provisionally: better than E3 in 5 of 5 matchups (each within its interval; a sign test
+over 5 matchups gives p ~ 0.03). Denial captures the 2-player advice to rob the opponent's only
+source of a resource and to block its expansion into a missing resource.
