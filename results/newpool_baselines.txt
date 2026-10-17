@@ -3,3 +3,6 @@ agents/e7/agent.py vs pool/f_road.py: 0.998 [0.986-1.000] (399/400, no-winner 0)
 agents/e7/agent.py vs pool/f_dev.py: 0.630 [0.582-0.676] (252/400, no-winner 0) | A cpu mean 588 ms worst 1475 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 89 | 47s
 pool mean 0.875 | worst-half mean 0.630
 agents/e14/agent.py vs pool/vp_greedy.py: 0.998 [0.986-1.000] (399/400, no-winner 0) | A cpu mean 634 ms worst 1477 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 74 | 34s
+agents/e14/agent.py vs pool/f_road.py: 0.995 [0.982-0.999] (398/400, no-winner 0) | A cpu mean 622 ms worst 1462 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 87 | 39s
+agents/e14/agent.py vs pool/f_dev.py: 0.647 [0.599-0.693] (259/400, no-winner 0) | A cpu mean 598 ms worst 1469 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 89 | 49s
+pool mean 0.880 | worst-half mean 0.647

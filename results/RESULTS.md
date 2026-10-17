@@ -163,3 +163,15 @@ E14 neutral/slightly positive (ties E7): kept as a candidate for combination. E1
   replays the same alone or mid-run (the harness reseeds `random` per game, not private RNGs).
 - pool: added style-diverse opponents vp_greedy (catanatron VictoryPointPlayer), f_road (F weighted
   to roads/expansion), f_dev (F weighted to dev cards/army). F beats them 100% / 95% / 72.5% (40 games).
+
+## E16: E7 + E14 + E6 + E8 combined (the neutral features together)
+
+| Agent | vs F (1000) | contender | noisy F | alpha-beta | VP-greedy | F-road | F-dev | vs E3 | vs E7 | vs E14 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E16 | 0.587 | 0.613 | 0.720 | 0.595 | 1.000 | 0.995 | 0.685 | 0.507 | 0.517 | 0.525 |
+| E7 (baseline on new bots) | 0.608 | 0.620 | 0.720 | 0.585 | 0.998 | 0.998 | 0.630 | 0.515 | - | - |
+| E14 (baseline on new bots) | 0.616 | 0.610 | 0.743 | 0.585 | 0.998 | 0.995 | 0.647 | 0.510 | 0.500 | - |
+
+Neutral: slightly ahead head to head (51.7% vs E7, 52.5% vs E14) and best vs F-dev, but lower vs F;
+nothing beyond its interval. Not adopted. New style-diverse bots: VP-greedy and F-road are no
+threat (99-100%); F-dev (dev cards/army) is the hardest, 63-69%, the weakest matchup in the pool.

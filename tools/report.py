@@ -30,16 +30,21 @@ EXPERIMENTS = [
     ("e13", "E7 + opening search with the full evaluation", "rejected: worse"),
     ("e14", "E7 + hex concentration penalty", "neutral: candidate"),
     ("e15", "E7 + scarcity premium", "rejected: worse"),
-    ("e16", "E7 + E14 + E6 + E8 combined", "in progress"),
+    ("e16", "E7 + E14 + E6 + E8 combined", "neutral: not adopted"),
 ]
 OPPONENTS = [("F", "F"), ("contender", "contender"), ("noisyF", "noisy F"), ("AB", "alpha-beta"),
              ("VPgreedy", "VP-greedy"), ("F-road", "F-road"), ("F-dev", "F-dev"), ("random", "random"),
              ("e3", "E3"), ("e7", "E7"), ("e14", "E14")]
+SHORT_NAME = {o: n for o, n in [("F", "F"), ("contender", "contender"), ("noisyF", "noisy F"), ("AB", "alpha-beta"),
+              ("VPgreedy", "VP-greedy"), ("F-road", "F-road"), ("F-dev", "F-dev"), ("random", "random"),
+              ("e3", "E3"), ("e7", "E7"), ("e14", "E14")]}
 SHORT = {"f_copy": "F", "f_contender": "contender", "f_noisy": "noisyF", "alphabeta": "AB",
          "random_agent": "random", "vp_greedy": "VPgreedy", "f_road": "F-road", "f_dev": "F-dev"}
 
 
 def short(p):
+    if "submissions/" in p:  # a packaged zip's folder name, e.g. sub3_e7 -> zip E7
+        return "zip " + os.path.basename(os.path.dirname(p)).split("_", 1)[-1]
     p = os.path.basename(os.path.dirname(p)) if p.endswith("agent.py") and "/agents/" in "/" + p else p
     p = os.path.splitext(os.path.basename(p))[0] if p.endswith(".py") else p
     return SHORT.get(p, p)
@@ -70,6 +75,27 @@ def main():
     total = sum(r["games"] for r in rows if r.get("tag") != "smoke")
     with open(os.path.join(ROOT, "results", "experiments.json"), "w") as f:
         json.dump(dict(opponents=OPPONENTS, table=table, checks=checks, total_games=total), f, indent=1)
+
+    # flat rows for the dashboard: one row per (experiment, opponent), one per check
+    flat = []
+    for i, t in enumerate(table):
+        for o, oname in OPPONENTS:
+            c = t["cells"][o]
+            if c:
+                flat.append(dict(order=i, exp=t["key"].upper(), what=t["what"], decision=t["decision"],
+                                 opponent=oname, win=round(c["win"], 4), lo=round(c["lo"], 4), hi=round(c["hi"], 4),
+                                 games=c["n"], cpu_ms=c["cpu"], over_clock=c["over"]))
+    with open(os.path.join(ROOT, "results", "dash_runs.json"), "w") as f:
+        json.dump(flat, f)
+    chk = [dict(check=f"{c['agent'].upper()} vs {SHORT_NAME.get(c['opp'], c['opp'])}, "
+                      f"{'holdout boards' if c['seed0'] == 500000 else 'test boards'}, clock x{c['scale']:g}"
+                      + (", packaged zip" if c["tag"].startswith("packaged") else ""),
+                agent=c["agent"].upper(), opponent=SHORT_NAME.get(c["opp"], c["opp"]),
+                boards="holdout" if c["seed0"] == 500000 else "test", clock=f"x{c['scale']:g}",
+                win=round(c["win"], 4), lo=round(c["lo"], 4), hi=round(c["hi"], 4), games=c["n"],
+                over_clock=c["over"]) for c in checks]
+    with open(os.path.join(ROOT, "results", "dash_checks.json"), "w") as f:
+        json.dump(chk, f)
 
     def fmt(c):
         return "" if c is None else f"{c['win']*100:.1f}% ({c['n']})"

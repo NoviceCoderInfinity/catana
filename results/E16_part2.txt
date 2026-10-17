@@ -2,3 +2,6 @@ agents/e16/agent.py vs pool/vp_greedy.py: 1.000 [0.990-1.000] (400/400, no-winne
 agents/e16/agent.py vs pool/f_road.py: 0.995 [0.982-0.999] (398/400, no-winner 0) | A cpu mean 594 ms worst 1453 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 88 | 37s
 agents/e16/agent.py vs pool/f_dev.py: 0.685 [0.638-0.729] (274/400, no-winner 0) | A cpu mean 584 ms worst 1286 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 88 | 44s
 agents/e16/agent.py vs agents/e3/agent.py: 0.507 [0.459-0.556] (203/400, no-winner 0) | A cpu mean 520 ms worst 1451 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 85 | 44s
+agents/e16/agent.py vs agents/e7/agent.py: 0.517 [0.469-0.566] (207/400, no-winner 0) | A cpu mean 516 ms worst 1273 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 86 | 42s
+agents/e16/agent.py vs agents/e14/agent.py: 0.525 [0.476-0.573] (210/400, no-winner 0) | A cpu mean 523 ms worst 1416 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 87 | 42s
+pool mean 0.705 | worst-half mean 0.517
