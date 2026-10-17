@@ -49,7 +49,11 @@ RES_BIAS = {"WHEAT": 1.25, "ORE": 1.2, "WOOD": 0.9, "BRICK": 0.9, "SHEEP": 0.75}
 
 class Config:
     def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None, opening=False,
-                 value_model=None, hybrid_scale=None, committee=None):
+                 value_model=None, hybrid_scale=None, committee=None, opening_search=False):
+        # opening_search: for initial settlements, simulate the rest of the setup (our road, the
+        # opponent's greedy replies by our own evaluation from its side, our next pick) and score
+        # the final setup position, instead of scoring the settlement alone
+        self.opening_search = opening_search
         # committee: list of weight dicts {"f": {...}, "ext": {...}} (overrides on top of this config's
         # weights). Every searched position is scored by each member; the move is chosen by summed
         # ranks (Borda). Member 0 should be the main evaluation: it orders the beam.
@@ -249,6 +253,9 @@ class Brain:
                 from opening import choose_settlement
                 node = choose_settlement(world, me, cands)
                 return next(i for i, a in enumerate(actions) if a.value == node)
+        if (self.cfg.opening_search and world.state.is_initial_build_phase
+                and all(a.action_type == AT.BUILD_SETTLEMENT for a in actions)):
+            return self.opening_move(world, actions, me, deadline)
         # level 1: every legal move, scored statically (chance moves by expectation)
         children = []
         for i, a in enumerate(actions):
@@ -295,6 +302,49 @@ class Brain:
         ranks = V.argsort(0).argsort(0).sum(1)            # higher = better, summed over members
         best = max(range(len(children)), key=lambda j: (ranks[j], V[j, 0]))
         return children[best][1]
+
+    def opening_move(self, world, actions, me, deadline):
+        """Rank settlement spots by 1-ply value, then re-score the best ones by playing out the
+        setup greedily (both sides use our evaluation from their own seat) until our next
+        settlement is placed or setup ends; stop at the deadline."""
+        first = []
+        for i, a in enumerate(actions):
+            v, g = self.score_action(world, a, me)
+            first.append((v, i, g))
+        first.sort(key=lambda x: -x[0])
+        best_i, best_v = first[0][1], None
+        for v, i, g in first[:8]:
+            if time.process_time() > deadline:
+                break
+            sim = g
+            mine_placed = False
+            for _ in range(8):  # at most: our road, 2 x (opp settlement + road), our settlement + road
+                st = sim.state
+                if sim.winning_color() is not None or not st.is_initial_build_phase:
+                    break
+                mover = st.current_color()
+                acts = sim.playable_actions
+                if mover == me and acts[0].action_type == AT.BUILD_SETTLEMENT:
+                    if mine_placed:
+                        break
+                    mine_placed = True
+                nxt = None
+                nxt_v = None
+                for a in acts:
+                    c = sim.copy()
+                    c.execute(a, validate_action=False)
+                    cv = self.value(c, mover)
+                    if nxt_v is None or cv > nxt_v:
+                        nxt, nxt_v = c, cv
+                    if time.process_time() > deadline:
+                        break
+                sim = nxt
+                if time.process_time() > deadline:
+                    break
+            final = self.value(sim, me)
+            if best_v is None or final > best_v:
+                best_i, best_v = i, final
+        return best_i
 
     @staticmethod
     def my_turn_continues(game, me):
