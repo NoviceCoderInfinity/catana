@@ -314,3 +314,20 @@ strength (as with E3 at a x3 clock this morning).
 E20 adopted: the first agent to beat s2 beyond noise (ahead on all three board sets). Averaging
 several networks steadies the tie-breaker; a single retrained network (E19) did not help.
 Packaged as submissions/sub7_e20.zip (171 KB).
+
+## HPC robustness sweep: s2 vs the whole pool (fresh boards 710000+, 1000 games each, clock x1)
+
+| Opponent | s2 | E18 |
+|---|---|---|
+| VP-greedy | 1.000 | 1.000 |
+| F-road | 0.994 | 0.994 |
+| noisy F | 0.752 | 0.774 |
+| F-dev | 0.719 | 0.723 |
+| F-contender | 0.678 | 0.694 |
+| alpha-beta | 0.649 | 0.663 |
+| E3 | 0.583 | 0.592 |
+| E7 | 0.566 | 0.574 |
+| E14 | 0.540 | 0.549 |
+| **pool mean / worst-half** | **0.720 / 0.585** | **0.729 / 0.595** |
+
+E18 marginally above s2 on every opponent (all within noise), consistent with ~50% head to head.

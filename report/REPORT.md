@@ -103,8 +103,8 @@ evaluation values what those sequences are for.
   0.504 over 2000.
 - **Opponent pool** (E18, 1000 games each, fresh boards): VP-greedy 1.00, road-heavy F 0.99,
   noisy F 0.77, dev-heavy F 0.72, contender-weight F 0.69, same-turn alpha-beta 0.66, and our own
-  earlier search agents 0.55 to 0.59. Worst-half mean 0.595. Our weakest opponents are agents
-  like ours, not F-style bots.
+  earlier search agents 0.55 to 0.59. Worst-half mean 0.595 (s2: 0.585, pool mean 0.720 vs
+  E18's 0.729). Our weakest opponents are agents like ours, not F-style bots.
 - **Clock**: in the official harness with every limit halved (a machine twice as slow), the first
   versions overran in 1 of 200 games (12 to 20 random moves at the end of one long game) because
   the harness also charges receiving the observation. A wider reserve fixed it: 0 of 400 for E17,
