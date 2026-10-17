@@ -18,6 +18,7 @@ import random
 import time
 
 from catanatron.models.enums import Action, ActionType
+from catanatron.features import reachability_features
 from catanatron.players.value import DEFAULT_WEIGHTS, base_fn
 from catanatron.state_functions import (
     get_longest_road_length, get_played_dev_cards, player_key, player_num_resource_cards,
@@ -41,12 +42,15 @@ EXT_WEIGHTS = dict(
     # added after the strategy research; 0 = off, so earlier agents are unchanged
     res_bias=0.0,          # * sum_r my_prod[r] * (RES_BIAS[r] - 1): wheat/ore > wood/brick > sheep
     opp_missing=0.0,       # per resource the opponent has no production of (denial / robber scarcity)
+    reach_race=0.0,        # * (my - opp) production reachable with 0-1 more roads (expansion race)
 )
 RES_BIAS = {"WHEAT": 1.25, "ORE": 1.2, "WOOD": 0.9, "BRICK": 0.9, "SHEEP": 0.75}
 
 
 class Config:
-    def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None, opening=False):
+    def __init__(self, extensions=True, search=True, beam=4, max_depth=4, weights_file=None, opening=False,
+                 value_model=None):
+        self.value_model = value_model  # path to a learned P(win) model (tools/train_value.py); None = F + ext
         self.extensions = extensions
         self.opening = opening  # plan the two initial settlements as a pair (core/opening.py)
         self.search = search
@@ -106,10 +110,41 @@ class Evaluator:
         if w["opp_missing"]:
             oprod = _production(st, opp)
             v += w["opp_missing"] * sum(1 for p in oprod.values() if p == 0)
+        if w["reach_race"]:
+            rf = reachability_features(game, me, 2)
+            race = sum(rf[f"P0_{k}_ROAD_REACHABLE_{r}"] - rf[f"P1_{k}_ROAD_REACHABLE_{r}"]
+                       for k in (0, 1) for r in RESOURCES)
+            v += w["reach_race"] * race
         n = player_num_resource_cards(st, me)
         if n > st.discard_limit:
             v += w["discard_risk"] * (n // 2) / 6
         return v
+
+
+class LearnedValue:
+    """logit P(win) from core/features.py, with numpy inference (linear or one-hidden-layer MLP)."""
+
+    def __init__(self, path):
+        import numpy as np
+        from features import features
+        self.np, self.features = np, features
+        z = np.load(path)
+        self.kind = str(z["kind"])
+        self.mean, self.scale = z["mean"], z["scale"]
+        if self.kind == "linear":
+            self.w, self.b = z["w"], float(z["b"][0])
+        else:
+            self.W1, self.b1, self.W2, self.b2 = z["W1"], z["b1"], z["W2"], float(z["b2"][0])
+
+    def __call__(self, game, me):
+        win = game.winning_color()
+        if win is not None:
+            return 1e3 if win == me else -1e3
+        x = (self.features(game, me) - self.mean) / self.scale
+        if self.kind == "linear":
+            return float(x @ self.w + self.b)
+        h = self.np.maximum(x @ self.W1 + self.b1, 0.0)
+        return float(h @ self.W2 + self.b2)
 
 
 class Brain:
@@ -119,7 +154,7 @@ class Brain:
     def __init__(self):
         self.cfg = self.CONFIG
         self.rng = random.Random(0)
-        self.value = Evaluator(self.cfg)
+        self.value = LearnedValue(self.cfg.value_model) if self.cfg.value_model else Evaluator(self.cfg)
         self.f_value = base_fn(DEFAULT_WEIGHTS)
         self.stats = dict(decisions=0, fallbacks=0, panic=0, nodes=0)
 
@@ -270,7 +305,8 @@ class Brain:
             coord, victim = action.value[0], action.value[1]
             g = game.copy()
             g.execute(Action(action.color, t, (coord, None) + tuple(action.value[2:])), validate_action=False)
-            bonus = self.cfg.ext_weights["steal"] if (victim is not None and self.cfg.extensions) else 0.0
+            bonus = (self.cfg.ext_weights["steal"]
+                     if (victim is not None and self.cfg.extensions and not self.cfg.value_model) else 0.0)
             return self.value(g, me) + bonus, g
         g = game.copy()
         g.execute(action, validate_action=False)

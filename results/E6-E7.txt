@@ -1,1 +1,4 @@
 == e6
+agents/e6/agent.py vs agents/f_copy/agent.py: 0.573 [0.542-0.603] (573/1000, no-winner 0) | A cpu mean 481 ms worst 1454 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 77 | 74s
+agents/e6/agent.py vs pool/f_contender.py: 0.590 [0.541-0.637] (236/400, no-winner 0) | A cpu mean 461 ms worst 1419 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 76 | 41s
+agents/e6/agent.py vs pool/f_noisy.py: 0.688 [0.640-0.731] (275/400, no-winner 0) | A cpu mean 503 ms worst 1460 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 80 | 41s

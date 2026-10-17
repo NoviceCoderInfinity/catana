@@ -55,6 +55,7 @@ class LocalSeat:
         from catanatron.models.player import RandomPlayer
         self.path = path
         self.cpu_scale = cpu_scale  # 2.0 emulates a core twice as slow (the scoring machine)
+        self.recorder = None  # optional fn(view_game, color), called outside the agent's clock
         self.agent = load_agent(path)
         self.clocked = clocked
         self._RandomPlayer = RandomPlayer
@@ -101,6 +102,8 @@ class LocalSeat:
         view = masked_copy(game, self.color, self.mask_rng)
         view.state.players = [self._RandomPlayer(c) for c in view.state.colors]
         view.seed = 0
+        if self.recorder is not None:
+            self.recorder(view, self.color)
         self.calls += 1
         # the agent gets its own `random` stream, as in its own process; the engine's is restored
         engine_state = random.getstate()
