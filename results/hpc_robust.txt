@@ -14,3 +14,8 @@ agents/s2/agent.py vs pool/alphabeta.py: 0.649 [0.619-0.678] (649/1000, no-winne
 agents/s2/agent.py vs pool/vp_greedy.py: 1.000 [0.996-1.000] (1000/1000, no-winner 0) | A cpu mean 511 ms worst 1350 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 69 | 97s
 agents/s2/agent.py vs pool/f_road.py: 0.994 [0.987-0.997] (994/1000, no-winner 0) | A cpu mean 544 ms worst 1376 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 83 | 143s
 agents/s2/agent.py vs pool/f_dev.py: 0.719 [0.690-0.746] (719/1000, no-winner 0) | A cpu mean 528 ms worst 1345 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 84 | 130s
+agents/s2/agent.py vs agents/e3/agent.py: 0.583 [0.552-0.613] (583/1000, no-winner 0) | A cpu mean 472 ms worst 1331 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 83 | 84s
+agents/s2/agent.py vs agents/e7/agent.py: 0.566 [0.535-0.596] (566/1000, no-winner 0) | A cpu mean 466 ms worst 1319 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 84 | 78s
+agents/s2/agent.py vs agents/e14/agent.py: 0.540 [0.509-0.571] (540/1000, no-winner 0) | A cpu mean 465 ms worst 1349 ms, over-clock 0, errors 0 | x1 | B over-clock 0 | turns 84 | 79s
+pool mean 0.563 | worst-half mean 0.540
+s2 full-9 (seed0 710000, run in two parts): pool mean 0.720 | worst-half mean 0.585   [NB: the "pool mean 0.563 | worst-half 0.540" line above covers only the e3/e7/e14 re-run, not all 9]
