@@ -1,0 +1,1 @@
+agents/e18_g1.5e7/agent.py vs agents/s2/agent.py: 0.525 [0.490-0.559] (420/800, no-winner 0) | A cpu mean 360 ms worst 1083 ms, over-clock 0, errors 0 | x2 | B over-clock 0 | turns 76 | 88s

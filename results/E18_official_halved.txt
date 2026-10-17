@@ -1,0 +1,1 @@
+limits: base 150 ms, +6.25 ms/decision, max 750 ms

@@ -227,3 +227,14 @@ at normal and half clock, 0.558 vs E7 head to head. s2 is the strongest agent th
 
 E18 = s2 within noise (0 over clock, 0 errors, worst game 1057 ms at x2). The concentration
 feature adds little once the re-ranker decides close calls.
+
+## Re-rank gate (how close E18's top two moves must be before the network chooses)
+
+| Gate (F units) | vs s2 | Games |
+|---|---|---|
+| 1.5e7 | 0.525 [0.490-0.559] | 800 |
+| 3e7 (s2 / E18 default) | 0.515 [0.484-0.546] | 1000 |
+| 6e7 | 0.516 [0.482-0.551] | 800 |
+
+Flat within noise: the s2/E18 family plateaus at ~66-67% vs F. Further gains need a better network
+(e.g. retrained on positions E18 itself reaches), not a different gate.
