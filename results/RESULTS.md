@@ -331,3 +331,14 @@ Packaged as submissions/sub7_e20.zip (171 KB).
 | **pool mean / worst-half** | **0.720 / 0.585** | **0.729 / 0.595** |
 
 E18 marginally above s2 on every opponent (all within noise), consistent with ~50% head to head.
+
+## HPC robustness sweep: E20 (fresh boards 710000+, 1000 games each, clock x1)
+
+contender 0.683, noisy F 0.769, alpha-beta 0.652, VP-greedy 0.999, F-road 0.994, F-dev 0.732,
+E3 0.594, E7 0.588, E14 0.564; 0 over clock, 0 errors.
+
+| Agent | Pool mean | Worst-half mean |
+|---|---|---|
+| **E20** | **0.731** | **0.600** |
+| E18 | 0.729 | 0.595 |
+| s2 | 0.720 | 0.585 |
